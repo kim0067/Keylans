@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Keylans</string>
+    <string name="app_tagline">Keyboard Lansia Friendly</string>
+    <string name="ime_name">Keylans</string>
+    <string name="ime_subtype_id">Bahasa Indonesia</string>
+
+    <!-- Top Bar -->
+    <string name="btn_clipboard">Clipboard</string>
+    <string name="btn_settings">Pengaturan</string>
+
+    <!-- Mode Awal -->
+    <string name="mode_type_title">KETIK</string>
+    <string name="mode_type_subtitle">Huruf besar &amp; jelas</string>
+    <string name="mode_voice_title">BICARA</string>
+    <string name="mode_voice_subtitle">Suara jadi tulisan</string>
+
+    <!-- QWERTY -->
+    <string name="key_mode_back">Mode</string>
+    <string name="key_space">SPASI</string>
+    <string name="key_delete">Hapus</string>
+    <string name="key_shift">Huruf Besar</string>
+    <string name="key_symbols">123</string>
+    <string name="key_letters">ABC</string>
+    <string name="key_enter_default">ENTER</string>
+    <string name="key_enter_send">KIRIM</string>
+    <string name="key_enter_search">CARI</string>
+    <string name="key_enter_done">SELESAI</string>
+    <string name="key_enter_next">LANJUT</string>
+    <string name="key_enter_go">BUKA</string>
+
+    <!-- Clipboard Panel -->
+    <string name="clipboard_title">Papan Klip</string>
+    <string name="clipboard_clear">Hapus</string>
+    <string name="clipboard_close">Tutup</string>
+    <string name="clipboard_empty">Belum ada teks yang disalin.\nSalin teks dari aplikasi lain, lalu ketuk di sini untuk menempel.</string>
+
+    <!-- Voice Mode -->
+    <string name="voice_status_idle">Tekan untuk bicara</string>
+    <string name="voice_status_listening">Mendengarkan...</string>
+    <string name="voice_status_processing">Memproses suara...</string>
+    <string name="voice_btn_start">MULAI BICARA</string>
+    <string name="voice_btn_stop">BERHENTI</string>
+    <string name="voice_hint">Ucapkan kalimat dengan jelas (Bahasa Indonesia)</string>
+    <string name="voice_error_unavailable">Fitur suara belum tersedia di HP ini. Pastikan aplikasi Google aktif.</string>
+    <string name="voice_error_no_match">Suara kurang jelas. Silakan coba bicara lagi.</string>
+    <string name="voice_error_network">Periksa koneksi internet Anda lalu coba lagi.</string>
+    <string name="voice_error_audio">Mikrofon bermasalah. Coba ulangi beberapa saat lagi.</string>
+    <string name="voice_error_permission">Izin mikrofon belum aktif. Buka Pengaturan Keylans untuk mengizinkan.</string>
+    <string name="voice_error_generic">Terjadi gangguan suara. Silakan coba lagi.</string>
+    <string name="voice_last_result">Hasil: \"%1$s\"</string>
+
+    <!-- MainActivity -->
+    <string name="step1_title">Aktifkan Keyboard</string>
+    <string name="step1_desc">Buka pengaturan lalu nyalakan sakelar Keylans agar bisa dipakai.</string>
+    <string name="step1_btn">AKTIFKAN KEYLANS</string>
+
+    <string name="step2_title">Pilih Keyboard</string>
+    <string name="step2_desc">Ganti keyboard aktif dari Gboard ke Keylans sebagai pilihan utama.</string>
+    <string name="step2_btn">PILIH KEYLANS</string>
+
+    <string name="step3_title">Izinkan Mikrofon</string>
+    <string name="step3_desc">Diperlukan agar tombol BICARA dapat mengubah suara Anda menjadi teks.</string>
+    <string name="step3_btn">IZINKAN MIKROFON</string>
+    <string name="step3_btn_settings">BUKA IZIN APLIKASI</string>
+
+    <string name="status_done">Sudah aktif</string>
+    <string name="status_pending">Belum aktif</string>
+    <string name="mic_notice_banner">Untuk memakai fitur BICARA, silakan izinkan akses mikrofon terlebih dahulu dengan menekan tombol di Langkah 3.</string>
+    <string name="mic_rationale_title">Izin Mikrofon Diperlukan</string>
+    <string name="mic_rationale_message">Keylans membutuhkan izin mikrofon agar Anda bisa berbicara untuk mengetik pesan. Suara hanya dipakai saat Anda menekan tombol BICARA.</string>
+    <string name="mic_granted_toast">Izin mikrofon berhasil diaktifkan!</string>
+    <string name="mic_denied_toast">Izin mikrofon ditolak. Fitur BICARA belum bisa digunakan.</string>
+    <string name="ime_picker_error">Tidak dapat membuka pemilih keyboard. Silakan pilih lewat Pengaturan HP.</string>
+
+    <string name="test_section_title">Uji Coba Keyboard</string>
+    <string name="test_edittext_hint">Ketuk di sini untuk mencoba Keylans...</string>
+    <string name="test_clear_btn">Bersihkan</string>
+</resources>

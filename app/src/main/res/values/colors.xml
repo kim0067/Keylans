@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warna Dasar & Permukaan -->
+    <color name="bg_app">#F1F5F9</color>
+    <color name="bg_keyboard">#DCE3EC</color>
+    <color name="bg_topbar">#1E293B</color>
+    <color name="bg_card">#FFFFFF</color>
+
+    <!-- Warna Teks Kontras Tinggi -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#334155</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_on_blue_muted">#DBEAFE</color>
+    <color name="text_on_green_muted">#D1FAE5</color>
+
+    <!-- Tombol Mode & Aksi -->
+    <color name="blue_primary">#1D4ED8</color>
+    <color name="blue_pressed">#1E3A8A</color>
+    <color name="green_primary">#047857</color>
+    <color name="green_pressed">#064E3B</color>
+    <color name="red_primary">#B91C1C</color>
+    <color name="red_pressed">#7F1D1D</color>
+    <color name="red_soft_bg">#FEE2E2</color>
+    <color name="red_soft_pressed">#FECACA</color>
+    <color name="slate_btn">#334155</color>
+    <color name="slate_btn_pressed">#475569</color>
+    <color name="slate_border">#94A3B8</color>
+    <color name="key_normal_bg">#FFFFFF</color>
+    <color name="key_normal_pressed">#CBD5E1</color>
+
+    <!-- Status Badges -->
+    <color name="status_done_bg">#DCFCE7</color>
+    <color name="status_done_text">#166534</color>
+    <color name="status_pending_bg">#FEF3C7</color>
+    <color name="status_pending_text">#92400E</color>
+</resources>
