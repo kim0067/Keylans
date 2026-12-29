@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/bg_keyboard"
     android:orientation="vertical">
 
-    <!-- TOP BAR: Selalu terlihat (tinggi 50dp) -->
+    <!-- TOP BAR: Selalu terlihat (Mode | Undo | Redo | Edit | Emoji | Klip | Atur) -->
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
@@ -13,67 +14,105 @@
         android:background="@color/bg_topbar"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="6dp"
-        android:paddingVertical="5dp">
+        android:paddingHorizontal="2dp"
+        android:paddingVertical="3dp">
+
+        <LinearLayout
+            android:id="@+id/btnTopMode"
+            style="@style/TopBarItem"
+            android:contentDescription="@string/btn_mode_short">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_mode_grid" />
+            <TextView
+                style="@style/TopBarLabel"
+                android:text="@string/btn_mode_short" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnTopUndo"
+            style="@style/TopBarItem"
+            android:contentDescription="@string/btn_undo">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_undo" />
+            <TextView
+                style="@style/TopBarLabel"
+                android:text="@string/btn_undo" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnTopRedo"
+            style="@style/TopBarItem"
+            android:contentDescription="@string/btn_redo">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_redo" />
+            <TextView
+                style="@style/TopBarLabel"
+                android:text="@string/btn_redo" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnTopEdit"
+            style="@style/TopBarItem"
+            android:contentDescription="@string/btn_edit_text">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_edit_text" />
+            <TextView
+                style="@style/TopBarLabel"
+                android:text="@string/btn_edit_text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnTopEmoji"
+            style="@style/TopBarItem"
+            android:contentDescription="@string/btn_emoji">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_emoji" />
+            <TextView
+                style="@style/TopBarLabel"
+                android:text="@string/btn_emoji" />
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/btnTopClipboard"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_topbar_btn"
-            android:clickable="true"
-            android:contentDescription="@string/btn_clipboard"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:paddingHorizontal="8dp">
-
+            style="@style/TopBarItem"
+            android:contentDescription="@string/btn_clipboard">
             <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_clipboard" />
-
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/btn_clipboard"
-                android:textColor="@color/text_white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                style="@style/TopBarLabel"
+                android:text="@string/btn_clipboard" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/btnTopSettings"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginStart="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_topbar_btn"
-            android:clickable="true"
-            android:contentDescription="@string/btn_settings"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:paddingHorizontal="8dp">
-
+            style="@style/TopBarItem"
+            android:contentDescription="@string/btn_settings">
             <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_settings" />
-
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/btn_settings"
-                android:textColor="@color/text_white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                style="@style/TopBarLabel"
+                android:text="@string/btn_settings" />
         </LinearLayout>
     </LinearLayout>
 
@@ -94,7 +133,7 @@
             <LinearLayout
                 android:id="@+id/btnModeType"
                 android:layout_width="0dp"
-                android:layout_height="172dp"
+                android:layout_height="168dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_btn_ketik"
@@ -106,8 +145,8 @@
                 android:padding="10dp">
 
                 <ImageView
-                    android:layout_width="58dp"
-                    android:layout_height="58dp"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_keyboard" />
 
@@ -115,6 +154,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
+                    android:maxLines="1"
                     android:text="@string/mode_type_title"
                     android:textColor="@color/text_white"
                     android:textSize="26sp"
@@ -124,15 +164,16 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
+                    android:maxLines="1"
                     android:text="@string/mode_type_subtitle"
                     android:textColor="@color/text_on_blue_muted"
-                    android:textSize="14sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/btnModeVoice"
                 android:layout_width="0dp"
-                android:layout_height="172dp"
+                android:layout_height="168dp"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_btn_bicara"
@@ -144,8 +185,8 @@
                 android:padding="10dp">
 
                 <ImageView
-                    android:layout_width="58dp"
-                    android:layout_height="58dp"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_mic" />
 
@@ -153,6 +194,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
+                    android:maxLines="1"
                     android:text="@string/mode_voice_title"
                     android:textColor="@color/text_white"
                     android:textSize="26sp"
@@ -162,9 +204,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
+                    android:maxLines="1"
                     android:text="@string/mode_voice_subtitle"
                     android:textColor="@color/text_on_green_muted"
-                    android:textSize="14sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -175,15 +218,37 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="2dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="8dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="6dp"
             android:visibility="gone">
+
+            <!-- Baris Angka Opsional (1-0): tahan lama untuk pangkat/pecahan -->
+            <LinearLayout
+                android:id="@+id/rowNumbers"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginBottom="4dp"
+                android:orientation="horizontal"
+                android:visibility="visible">
+
+                <Button android:id="@+id/num1" style="@style/KeyNumber" android:text="1" />
+                <Button android:id="@+id/num2" style="@style/KeyNumber" android:text="2" />
+                <Button android:id="@+id/num3" style="@style/KeyNumber" android:text="3" />
+                <Button android:id="@+id/num4" style="@style/KeyNumber" android:text="4" />
+                <Button android:id="@+id/num5" style="@style/KeyNumber" android:text="5" />
+                <Button android:id="@+id/num6" style="@style/KeyNumber" android:text="6" />
+                <Button android:id="@+id/num7" style="@style/KeyNumber" android:text="7" />
+                <Button android:id="@+id/num8" style="@style/KeyNumber" android:text="8" />
+                <Button android:id="@+id/num9" style="@style/KeyNumber" android:text="9" />
+                <Button android:id="@+id/num0" style="@style/KeyNumber" android:text="0" />
+            </LinearLayout>
 
             <!-- Baris 1: Q W E R T Y U I O P -->
             <LinearLayout
+                android:id="@+id/rowLetters1"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginBottom="5dp"
+                android:layout_height="54dp"
+                android:layout_marginBottom="4dp"
                 android:orientation="horizontal">
 
                 <Button android:id="@+id/keyQ" style="@style/KeyNormal" android:text="Q" />
@@ -200,9 +265,10 @@
 
             <!-- Baris 2: A S D F G H J K L -->
             <LinearLayout
+                android:id="@+id/rowLetters2"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginBottom="5dp"
+                android:layout_height="54dp"
+                android:layout_marginBottom="4dp"
                 android:orientation="horizontal"
                 android:paddingHorizontal="12dp">
 
@@ -217,28 +283,31 @@
                 <Button android:id="@+id/keyL" style="@style/KeyNormal" android:text="L" />
             </LinearLayout>
 
-            <!-- Baris 3: Shift + Z X C V B N M + Hapus -->
+            <!-- Baris 3: Shift/CapsLock + Z X C V B N M + Hapus -->
             <LinearLayout
+                android:id="@+id/rowLetters3"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginBottom="5dp"
+                android:layout_height="54dp"
+                android:layout_marginBottom="4dp"
                 android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/btnShift"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginHorizontal="2dp"
-                    android:layout_weight="1.45"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_weight="1.5"
                     android:background="@drawable/bg_key_mode"
                     android:contentDescription="@string/key_shift"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:padding="0dp"
                     android:stateListAnimator="@null"
                     android:text="⇧"
                     android:textColor="@color/text_white"
-                    android:textSize="26sp"
+                    android:textSize="24sp"
                     android:textStyle="bold" />
 
                 <Button android:id="@+id/keyZ" style="@style/KeyNormal" android:text="Z" />
@@ -253,8 +322,8 @@
                     android:id="@+id/btnDelete"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginHorizontal="2dp"
-                    android:layout_weight="1.75"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_weight="1.7"
                     android:background="@drawable/bg_key_delete"
                     android:clickable="true"
                     android:contentDescription="@string/key_delete"
@@ -270,25 +339,870 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Baris 4: Kembali/Mode | 123 | SPASI | . | KIRIM/ENTER -->
+            <!-- Baris 4: 123 | , | SPASI | . | BICARA | KIRIM/ENTER -->
             <LinearLayout
+                android:id="@+id/rowBottomQwerty"
                 android:layout_width="match_parent"
-                android:layout_height="58dp"
+                android:layout_height="54dp"
                 android:orientation="horizontal">
 
+                <Button
+                    android:id="@+id/btnSymbols"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_weight="1.25"
+                    android:background="@drawable/bg_key_mode"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/key_symbols"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnComma"
+                    style="@style/KeyNormal"
+                    android:layout_weight="0.95"
+                    android:text=","
+                    android:textSize="26sp" />
+
+                <Button
+                    android:id="@+id/btnSpace"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_weight="2.8"
+                    android:background="@drawable/bg_key_normal"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/key_space"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnPeriod"
+                    style="@style/KeyNormal"
+                    android:layout_weight="0.95"
+                    android:text="."
+                    android:textSize="26sp" />
+
                 <LinearLayout
-                    android:id="@+id/btnBackModeQwerty"
+                    android:id="@+id/btnQuickVoice"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_weight="1.15"
+                    android:background="@drawable/bg_btn_bicara"
+                    android:clickable="true"
+                    android:contentDescription="@string/key_quick_voice"
+                    android:focusable="true"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_mic" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnEnter"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_weight="1.9"
+                    android:background="@drawable/bg_key_action"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="2dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/key_enter_default"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_white"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:autoSizeMaxTextSize="15sp"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeStepGranularity="1sp"
+                    app:autoSizeTextType="uniform" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 3. PANEL SIMBOL / TANDA BACA (terpisah: Sering Digunakan + Opsional/Tambahan) -->
+        <LinearLayout
+            android:id="@+id/panelSymbols"
+            android:layout_width="match_parent"
+            android:layout_height="276dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="4dp"
+            android:paddingVertical="6dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:text="@string/symbols_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="@string/symbols_hint_number"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Baris Angka 1-0 (long-press pangkat/pecahan) -->
+            <LinearLayout
+                android:id="@+id/rowSymbolsNumbers"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="4dp"
+                android:orientation="horizontal">
+
+                <Button android:id="@+id/symNum1" style="@style/KeyNumber" android:text="1" />
+                <Button android:id="@+id/symNum2" style="@style/KeyNumber" android:text="2" />
+                <Button android:id="@+id/symNum3" style="@style/KeyNumber" android:text="3" />
+                <Button android:id="@+id/symNum4" style="@style/KeyNumber" android:text="4" />
+                <Button android:id="@+id/symNum5" style="@style/KeyNumber" android:text="5" />
+                <Button android:id="@+id/symNum6" style="@style/KeyNumber" android:text="6" />
+                <Button android:id="@+id/symNum7" style="@style/KeyNumber" android:text="7" />
+                <Button android:id="@+id/symNum8" style="@style/KeyNumber" android:text="8" />
+                <Button android:id="@+id/symNum9" style="@style/KeyNumber" android:text="9" />
+                <Button android:id="@+id/symNum0" style="@style/KeyNumber" android:text="0" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:scrollbars="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="3dp"
+                        android:text="@string/symbols_common_label"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/containerCommonSymbols"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <LinearLayout
+                        android:id="@+id/sectionOptionalSymbols"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingHorizontal="4dp"
+                            android:paddingVertical="3dp"
+                            android:text="@string/symbols_optional_label"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/containerOptionalSymbols"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Baris bawah simbol: ABC | SPASI | Hapus | ENTER -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSymbolsBackAbc"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_weight="1.5"
+                    android:background="@drawable/bg_key_mode"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/key_letters"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnSymbolsSpace"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_weight="3.2"
+                    android:background="@drawable/bg_key_normal"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/key_space"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/btnSymbolsDelete"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_weight="1.5"
+                    android:background="@drawable/bg_key_delete"
+                    android:clickable="true"
+                    android:contentDescription="@string/key_delete"
+                    android:focusable="true"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_backspace" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSymbolsEnter"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_weight="1.8"
+                    android:background="@drawable/bg_key_action"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="2dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/key_enter_default"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_white"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    app:autoSizeMaxTextSize="15sp"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeStepGranularity="1sp"
+                    app:autoSizeTextType="uniform" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 4. PANEL EMOJI -->
+        <LinearLayout
+            android:id="@+id/panelEmoji"
+            android:layout_width="match_parent"
+            android:layout_height="268dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="6dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/tabEmojiFaces"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_chip_selected"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="2dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/emoji_tab_faces"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/tabEmojiHands"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginHorizontal="2dp"
-                    android:layout_weight="1.8"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_chip_normal"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="2dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/emoji_tab_hands"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/tabEmojiHearts"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="2dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_chip_normal"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="2dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/emoji_tab_hearts"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/tabEmojiSymbols"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_chip_normal"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="2dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/emoji_tab_symbols"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="6dp"
+                android:layout_weight="1"
+                android:scrollbars="vertical">
+
+                <LinearLayout
+                    android:id="@+id/containerEmojiGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnEmojiBackAbc"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1.5"
+                    android:background="@drawable/bg_key_mode"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/key_letters"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnEmojiSpace"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="3dp"
+                    android:layout_weight="3"
+                    android:background="@drawable/bg_key_normal"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/key_space"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/btnEmojiDelete"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1.5"
+                    android:background="@drawable/bg_key_delete"
+                    android:clickable="true"
+                    android:contentDescription="@string/key_delete"
+                    android:focusable="true"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_backspace" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 5. PANEL EDIT TEKS ALA GBOARD -->
+        <LinearLayout
+            android:id="@+id/panelTextEdit"
+            android:layout_width="match_parent"
+            android:layout_height="268dp"
+            android:orientation="vertical"
+            android:padding="8dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/edit_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnCloseTextEdit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_key_mode"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/edit_close"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_white"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="6dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <!-- D-PAD ARAH KURSOR + TOGGLE PILIH -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1.9"
+                    android:orientation="vertical">
+
+                    <Button
+                        android:id="@+id/btnEditUp"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginBottom="3dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_normal"
+                        android:minWidth="0dp"
+                        android:stateListAnimator="@null"
+                        android:text="▲"
+                        android:textColor="@color/text_primary"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1.2"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnEditLeft"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="3dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_key_normal"
+                            android:minWidth="0dp"
+                            android:stateListAnimator="@null"
+                            android:text="◄"
+                            android:textColor="@color/text_primary"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnEditSelectToggle"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="2dp"
+                            android:layout_weight="1.25"
+                            android:background="@drawable/bg_key_mode"
+                            android:maxLines="2"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="2dp"
+                            android:stateListAnimator="@null"
+                            android:text="@string/edit_select_toggle"
+                            android:textAllCaps="false"
+                            android:textColor="@color/text_white"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/btnEditRight"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="3dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_key_normal"
+                            android:minWidth="0dp"
+                            android:stateListAnimator="@null"
+                            android:text="►"
+                            android:textColor="@color/text_primary"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btnEditDown"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="3dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_normal"
+                        android:minWidth="0dp"
+                        android:stateListAnimator="@null"
+                        android:text="▼"
+                        android:textColor="@color/text_primary"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- KOLOM AKSI: Pilih Semua | Salin | Potong | Tempel -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.1"
+                    android:orientation="vertical">
+
+                    <Button
+                        android:id="@+id/btnEditSelectAll"
+                        style="@style/EditActionBtn"
+                        android:text="@string/edit_select_all" />
+
+                    <Button
+                        android:id="@+id/btnEditCopy"
+                        style="@style/EditActionBtn"
+                        android:text="@string/edit_copy" />
+
+                    <Button
+                        android:id="@+id/btnEditCut"
+                        style="@style/EditActionBtn"
+                        android:text="@string/edit_cut" />
+
+                    <Button
+                        android:id="@+id/btnEditPaste"
+                        style="@style/EditActionBtn"
+                        android:text="@string/edit_paste" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- BARIS BAWAH: Awal | Hapus | Akhir -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnEditHome"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_key_normal"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/edit_home"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/btnEditDelete"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="3dp"
+                    android:layout_weight="1.3"
+                    android:background="@drawable/bg_key_delete"
+                    android:clickable="true"
+                    android:contentDescription="@string/key_delete"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_backspace" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:maxLines="1"
+                        android:text="@string/key_delete"
+                        android:textColor="#991B1B"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnEditEnd"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_key_normal"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/edit_end"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 6. MODE VOICE-TO-TEXT + PREVIEW ANTI-BELIBET -->
+        <LinearLayout
+            android:id="@+id/panelVoice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="10dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvVoiceStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/voice_status_idle"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/btnVoiceToggle"
+                android:layout_width="match_parent"
+                android:layout_height="104dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_btn_voice_idle"
+                android:clickable="true"
+                android:contentDescription="@string/voice_btn_start"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <ImageView
+                    android:id="@+id/ivVoiceIcon"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_mic" />
+
+                <TextView
+                    android:id="@+id/tvVoiceBtnLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:maxLines="1"
+                    android:text="@string/voice_btn_start"
+                    android:textColor="@color/text_white"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Preview hasil suara sebelum dimasukkan (anti-belibet) -->
+            <LinearLayout
+                android:id="@+id/cardVoicePreview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_voice_preview"
+                android:orientation="vertical"
+                android:padding="10dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvVoicePreviewLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/voice_preview_label_clean"
+                    android:textColor="@color/green_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvVoicePreviewText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="3"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvVoicePreviewRaw"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnVoiceInsertClean"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1.6"
+                        android:background="@drawable/bg_btn_bicara"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/voice_preview_insert"
+                        android:textColor="@color/text_white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnVoiceInsertRaw"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginHorizontal="2dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_normal"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/voice_preview_use_raw"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/btnVoiceDiscard"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_delete"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/voice_preview_cancel"
+                        android:textAllCaps="false"
+                        android:textColor="#991B1B"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvVoiceHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="2"
+                android:text="@string/voice_hint"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/btnBackModeVoice"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1.1"
                     android:background="@drawable/bg_key_mode"
                     android:clickable="true"
-                    android:contentDescription="@string/key_mode_back"
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="4dp">
+                    android:paddingHorizontal="6dp">
 
                     <ImageView
                         android:layout_width="18dp"
@@ -299,177 +1213,41 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
+                        android:layout_marginStart="5dp"
+                        android:maxLines="1"
                         android:text="@string/key_mode_back"
                         android:textColor="@color/text_white"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <Button
-                    android:id="@+id/btnSymbols"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="2dp"
-                    android:layout_weight="1.25"
-                    android:background="@drawable/bg_key_normal"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:padding="0dp"
-                    android:stateListAnimator="@null"
-                    android:text="@string/key_symbols"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnSpace"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="2dp"
-                    android:layout_weight="3.6"
-                    android:background="@drawable/bg_key_normal"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:padding="0dp"
-                    android:stateListAnimator="@null"
-                    android:text="@string/key_space"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnPeriod"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="2dp"
-                    android:layout_weight="0.9"
-                    android:background="@drawable/bg_key_normal"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:padding="0dp"
-                    android:stateListAnimator="@null"
-                    android:text="."
-                    android:textColor="@color/text_primary"
-                    android:textSize="26sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnEnter"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="2dp"
-                    android:layout_weight="2.2"
-                    android:background="@drawable/bg_key_action"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:padding="0dp"
-                    android:stateListAnimator="@null"
-                    android:text="@string/key_enter_default"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_white"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- 3. MODE VOICE-TO-TEXT -->
-        <LinearLayout
-            android:id="@+id/panelVoice"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="12dp"
-            android:visibility="gone">
-
-            <TextView
-                android:id="@+id/tvVoiceStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="@string/voice_status_idle"
-                android:textColor="@color/text_primary"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/btnVoiceToggle"
-                android:layout_width="match_parent"
-                android:layout_height="118dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_btn_voice_idle"
-                android:clickable="true"
-                android:contentDescription="@string/voice_btn_start"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <ImageView
-                    android:id="@+id/ivVoiceIcon"
-                    android:layout_width="46dp"
-                    android:layout_height="46dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_mic" />
-
-                <TextView
-                    android:id="@+id/tvVoiceBtnLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/voice_btn_start"
-                    android:textColor="@color/text_white"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvVoiceHint"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:ellipsize="end"
-                android:gravity="center"
-                android:maxLines="2"
-                android:text="@string/voice_hint"
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
-
                 <LinearLayout
-                    android:id="@+id/btnBackModeVoice"
+                    android:id="@+id/btnSwitchToType"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1.5"
-                    android:background="@drawable/bg_key_mode"
+                    android:layout_marginHorizontal="3dp"
+                    android:layout_weight="1.4"
+                    android:background="@drawable/bg_btn_ketik"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="10dp">
+                    android:paddingHorizontal="6dp">
 
                     <ImageView
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:contentDescription="@null"
-                        android:src="@drawable/ic_mode_grid" />
+                        android:src="@drawable/ic_keyboard" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="@string/key_mode_back"
+                        android:layout_marginStart="5dp"
+                        android:maxLines="1"
+                        android:text="@string/mode_type_title"
                         android:textColor="@color/text_white"
-                        android:textSize="16sp"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -477,46 +1255,47 @@
                     android:id="@+id/btnVoiceDelete"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1.05"
                     android:background="@drawable/bg_key_delete"
                     android:clickable="true"
                     android:contentDescription="@string/key_delete"
                     android:focusable="true"
                     android:gravity="center"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="10dp">
+                    android:paddingHorizontal="4dp">
 
                     <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_backspace" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
+                        android:layout_marginStart="4dp"
+                        android:maxLines="1"
                         android:text="@string/key_delete"
                         android:textColor="#991B1B"
-                        android:textSize="16sp"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
-        <!-- 4. PANEL CLIPBOARD -->
+        <!-- 7. PANEL CLIPBOARD (Multi-select + Konfirmasi + Pin max 10) -->
         <LinearLayout
             android:id="@+id/panelClipboard"
             android:layout_width="match_parent"
-            android:layout_height="248dp"
+            android:layout_height="276dp"
             android:orientation="vertical"
-            android:padding="10dp"
+            android:padding="8dp"
             android:visibility="gone">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="40dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -524,24 +1303,42 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:maxLines="1"
                     android:text="@string/clipboard_title"
                     android:textColor="@color/text_primary"
-                    android:textSize="19sp"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnClipboardSelectMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/bg_key_normal"
+                    android:maxLines="1"
+                    android:minWidth="0dp"
+                    android:paddingHorizontal="10dp"
+                    android:stateListAnimator="@null"
+                    android:text="@string/clipboard_select"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <Button
                     android:id="@+id/btnClearClipboard"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginEnd="4dp"
                     android:background="@drawable/bg_btn_danger"
+                    android:maxLines="1"
                     android:minWidth="0dp"
-                    android:paddingHorizontal="12dp"
+                    android:paddingHorizontal="10dp"
                     android:stateListAnimator="@null"
                     android:text="@string/clipboard_clear"
                     android:textAllCaps="false"
                     android:textColor="@color/text_white"
-                    android:textSize="15sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <Button
@@ -549,14 +1346,84 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_key_mode"
+                    android:maxLines="1"
                     android:minWidth="0dp"
-                    android:paddingHorizontal="14dp"
+                    android:paddingHorizontal="10dp"
                     android:stateListAnimator="@null"
                     android:text="@string/clipboard_close"
                     android:textAllCaps="false"
                     android:textColor="@color/text_white"
-                    android:textSize="15sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Pesan peringatan (mis. batas 10 pin tercapai) -->
+            <TextView
+                android:id="@+id/tvClipboardNotice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_status_pending"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp"
+                android:textColor="@color/status_pending_text"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- Bar konfirmasi hapus (inline, aman di semua ROM tanpa BadTokenException) -->
+            <LinearLayout
+                android:id="@+id/barClipboardConfirm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_key_delete"
+                android:orientation="vertical"
+                android:padding="10dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvClipboardConfirmMsg"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#7F1D1D"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnClipboardConfirmNo"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_normal"
+                        android:stateListAnimator="@null"
+                        android:text="@string/clipboard_cancel"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnClipboardConfirmYes"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_danger"
+                        android:stateListAnimator="@null"
+                        android:text="@string/clipboard_confirm_yes"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_white"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
@@ -568,14 +1435,14 @@
                 android:padding="16dp"
                 android:text="@string/clipboard_empty"
                 android:textColor="@color/text_secondary"
-                android:textSize="16sp"
+                android:textSize="15sp"
                 android:visibility="gone" />
 
             <ScrollView
                 android:id="@+id/scrollClipboard"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:layout_weight="1"
                 android:scrollbars="vertical">
 

@@ -6,8 +6,13 @@
     <string name="ime_subtype_id">Bahasa Indonesia</string>
 
     <!-- Top Bar -->
-    <string name="btn_clipboard">Clipboard</string>
-    <string name="btn_settings">Pengaturan</string>
+    <string name="btn_mode_short">Mode</string>
+    <string name="btn_undo">Undo</string>
+    <string name="btn_redo">Redo</string>
+    <string name="btn_edit_text">Edit</string>
+    <string name="btn_emoji">Emoji</string>
+    <string name="btn_clipboard">Klip</string>
+    <string name="btn_settings">Atur</string>
 
     <!-- Mode Awal -->
     <string name="mode_type_title">KETIK</string>
@@ -20,8 +25,10 @@
     <string name="key_space">SPASI</string>
     <string name="key_delete">Hapus</string>
     <string name="key_shift">Huruf Besar</string>
+    <string name="key_capslock_on">Caps Lock aktif</string>
     <string name="key_symbols">123</string>
     <string name="key_letters">ABC</string>
+    <string name="key_quick_voice">Bicara</string>
     <string name="key_enter_default">ENTER</string>
     <string name="key_enter_send">KIRIM</string>
     <string name="key_enter_search">CARI</string>
@@ -29,10 +36,43 @@
     <string name="key_enter_next">LANJUT</string>
     <string name="key_enter_go">BUKA</string>
 
+    <!-- Symbols Panel -->
+    <string name="symbols_title">Tanda Baca &amp; Simbol</string>
+    <string name="symbols_common_label">Sering Digunakan</string>
+    <string name="symbols_optional_label">Opsional / Tambahan</string>
+    <string name="symbols_hint_number">Tahan angka untuk pangkat / pecahan</string>
+
+    <!-- Emoji Panel -->
+    <string name="emoji_title">Emoji</string>
+    <string name="emoji_tab_faces">Ekspresi</string>
+    <string name="emoji_tab_hands">Tangan</string>
+    <string name="emoji_tab_hearts">Hati</string>
+    <string name="emoji_tab_symbols">Simbol</string>
+
+    <!-- Text Edit Panel -->
+    <string name="edit_title">Edit Teks</string>
+    <string name="edit_close">Tutup</string>
+    <string name="edit_select_toggle">PILIH</string>
+    <string name="edit_select_on">BLOK AKTIF</string>
+    <string name="edit_select_all">Pilih Semua</string>
+    <string name="edit_copy">Salin</string>
+    <string name="edit_cut">Potong</string>
+    <string name="edit_paste">Tempel</string>
+    <string name="edit_home">Awal</string>
+    <string name="edit_end">Akhir</string>
+
     <!-- Clipboard Panel -->
     <string name="clipboard_title">Papan Klip</string>
+    <string name="clipboard_select">Pilih</string>
+    <string name="clipboard_cancel">Batal</string>
     <string name="clipboard_clear">Hapus</string>
+    <string name="clipboard_delete_selected">Hapus (%1$d)</string>
     <string name="clipboard_close">Tutup</string>
+    <string name="clipboard_pin_badge">PIN</string>
+    <string name="clipboard_pin_limit">Maksimal 10 item yang bisa di-pin. Lepas pin salah satu item terlebih dahulu.</string>
+    <string name="clipboard_confirm_selected">Yakin ingin menghapus %1$d item terpilih?</string>
+    <string name="clipboard_confirm_unpinned">Yakin ingin menghapus semua item yang tidak di-pin?</string>
+    <string name="clipboard_confirm_yes">Ya, Hapus</string>
     <string name="clipboard_empty">Belum ada teks yang disalin.\nSalin teks dari aplikasi lain, lalu ketuk di sini untuk menempel.</string>
 
     <!-- Voice Mode -->
@@ -42,15 +82,21 @@
     <string name="voice_btn_start">MULAI BICARA</string>
     <string name="voice_btn_stop">BERHENTI</string>
     <string name="voice_hint">Ucapkan kalimat dengan jelas (Bahasa Indonesia)</string>
+    <string name="voice_preview_label_clean">Preview hasil (dirapikan):</string>
+    <string name="voice_preview_label_raw">Preview hasil suara:</string>
+    <string name="voice_preview_raw_compare">Asli: \"%1$s\"</string>
+    <string name="voice_preview_insert">MASUKKAN</string>
+    <string name="voice_preview_use_raw">Asli</string>
+    <string name="voice_preview_cancel">Batal</string>
     <string name="voice_error_unavailable">Fitur suara belum tersedia di HP ini. Pastikan aplikasi Google aktif.</string>
     <string name="voice_error_no_match">Suara kurang jelas. Silakan coba bicara lagi.</string>
     <string name="voice_error_network">Periksa koneksi internet Anda lalu coba lagi.</string>
     <string name="voice_error_audio">Mikrofon bermasalah. Coba ulangi beberapa saat lagi.</string>
     <string name="voice_error_permission">Izin mikrofon belum aktif. Buka Pengaturan Keylans untuk mengizinkan.</string>
     <string name="voice_error_generic">Terjadi gangguan suara. Silakan coba lagi.</string>
-    <string name="voice_last_result">Hasil: \"%1$s\"</string>
+    <string name="voice_last_result">Dimasukkan: \"%1$s\"</string>
 
-    <!-- MainActivity -->
+    <!-- MainActivity Setup -->
     <string name="step1_title">Aktifkan Keyboard</string>
     <string name="step1_desc">Buka pengaturan lalu nyalakan sakelar Keylans agar bisa dipakai.</string>
     <string name="step1_btn">AKTIFKAN KEYLANS</string>
@@ -72,6 +118,29 @@
     <string name="mic_granted_toast">Izin mikrofon berhasil diaktifkan!</string>
     <string name="mic_denied_toast">Izin mikrofon ditolak. Fitur BICARA belum bisa digunakan.</string>
     <string name="ime_picker_error">Tidak dapat membuka pemilih keyboard. Silakan pilih lewat Pengaturan HP.</string>
+
+    <!-- MainActivity Keyboard Settings -->
+    <string name="settings_section_title">Pengaturan Keyboard</string>
+    <string name="settings_size_label">Ukuran Keyboard &amp; Huruf</string>
+    <string name="size_small">Kecil</string>
+    <string name="size_medium">Sedang</string>
+    <string name="size_large">Besar</string>
+    <string name="size_xlarge">Sangat Besar</string>
+
+    <string name="pref_number_row">Tampilkan baris angka atas (1–0)</string>
+    <string name="pref_number_row_desc">Muncul di baris paling atas keyboard QWERTY.</string>
+
+    <string name="pref_long_press_punct">Tahan huruf untuk tanda baca</string>
+    <string name="pref_long_press_punct_desc">Tekan lama tombol huruf untuk langsung mengetik simbol.</string>
+
+    <string name="pref_optional_symbols">Tampilkan simbol opsional / tambahan</string>
+    <string name="pref_optional_symbols_desc">Menampilkan simbol lengkap (*, ~, ^, €, £, ¥, dll.) di panel 123.</string>
+
+    <string name="pref_haptic">Getar ringan saat menekan tombol</string>
+    <string name="pref_haptic_desc">Memberi respon sentuh halus agar mengetik terasa mantap.</string>
+
+    <string name="pref_clean_speech">Rapikan hasil suara (anti-belibet)</string>
+    <string name="pref_clean_speech_desc">Hapus kata pengisi (\"eee\", \"mmm\", \"anu\", \"eh\", \"hmm\") &amp; kata berulang.</string>
 
     <string name="test_section_title">Uji Coba Keyboard</string>
     <string name="test_edittext_hint">Ketuk di sini untuk mencoba Keylans...</string>

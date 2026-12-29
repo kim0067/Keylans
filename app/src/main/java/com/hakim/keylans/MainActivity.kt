@@ -16,9 +16,12 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var keylansPrefs: KeylansPrefs
 
     private lateinit var tvMicNoticeBanner: TextView
     private lateinit var tvStatusStep1: TextView
@@ -26,6 +29,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvStatusStep3: TextView
     private lateinit var btnStep3Mic: Button
     private lateinit var etTestKeyboard: EditText
+
+    // Pengaturan Keyboard
+    private lateinit var btnSizeSmall: Button
+    private lateinit var btnSizeMedium: Button
+    private lateinit var btnSizeLarge: Button
+    private lateinit var btnSizeXLarge: Button
 
     private val requestMicPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -43,6 +52,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        keylansPrefs = KeylansPrefs(this)
 
         tvMicNoticeBanner = findViewById(R.id.tvMicNoticeBanner)
         tvStatusStep1 = findViewById(R.id.tvStatusStep1)
@@ -50,6 +60,11 @@ class MainActivity : AppCompatActivity() {
         tvStatusStep3 = findViewById(R.id.tvStatusStep3)
         btnStep3Mic = findViewById(R.id.btnStep3Mic)
         etTestKeyboard = findViewById(R.id.etTestKeyboard)
+
+        btnSizeSmall = findViewById(R.id.btnSizeSmall)
+        btnSizeMedium = findViewById(R.id.btnSizeMedium)
+        btnSizeLarge = findViewById(R.id.btnSizeLarge)
+        btnSizeXLarge = findViewById(R.id.btnSizeXLarge)
 
         findViewById<Button>(R.id.btnStep1Enable).setOnClickListener {
             openInputMethodSettings()
@@ -67,6 +82,7 @@ class MainActivity : AppCompatActivity() {
             etTestKeyboard.text.clear()
         }
 
+        setupKeyboardSettings()
         handleIncomingIntent(intent)
     }
 
@@ -79,13 +95,78 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateStatusBadges()
+        refreshSizeChips()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) {
-            // Segarkan status setelah dialog pilih keyboard ditutup
             updateStatusBadges()
+        }
+    }
+
+    private fun setupKeyboardSettings() {
+        btnSizeSmall.setOnClickListener { selectKeyboardSize(KeyboardSize.SMALL) }
+        btnSizeMedium.setOnClickListener { selectKeyboardSize(KeyboardSize.MEDIUM) }
+        btnSizeLarge.setOnClickListener { selectKeyboardSize(KeyboardSize.LARGE) }
+        btnSizeXLarge.setOnClickListener { selectKeyboardSize(KeyboardSize.XLARGE) }
+        refreshSizeChips()
+
+        findViewById<SwitchCompat>(R.id.switchNumberRow).apply {
+            isChecked = keylansPrefs.showNumberRow
+            setOnCheckedChangeListener { _, checked ->
+                keylansPrefs.showNumberRow = checked
+            }
+        }
+
+        findViewById<SwitchCompat>(R.id.switchLongPressPunct).apply {
+            isChecked = keylansPrefs.longPressPunctuation
+            setOnCheckedChangeListener { _, checked ->
+                keylansPrefs.longPressPunctuation = checked
+            }
+        }
+
+        findViewById<SwitchCompat>(R.id.switchOptionalSymbols).apply {
+            isChecked = keylansPrefs.showOptionalSymbols
+            setOnCheckedChangeListener { _, checked ->
+                keylansPrefs.showOptionalSymbols = checked
+            }
+        }
+
+        findViewById<SwitchCompat>(R.id.switchHaptic).apply {
+            isChecked = keylansPrefs.hapticFeedback
+            setOnCheckedChangeListener { _, checked ->
+                keylansPrefs.hapticFeedback = checked
+            }
+        }
+
+        findViewById<SwitchCompat>(R.id.switchCleanSpeech).apply {
+            isChecked = keylansPrefs.cleanSpeech
+            setOnCheckedChangeListener { _, checked ->
+                keylansPrefs.cleanSpeech = checked
+            }
+        }
+    }
+
+    private fun selectKeyboardSize(size: KeyboardSize) {
+        keylansPrefs.keyboardSize = size
+        refreshSizeChips()
+    }
+
+    private fun refreshSizeChips() {
+        val current = keylansPrefs.keyboardSize
+        val mapping = listOf(
+            btnSizeSmall to KeyboardSize.SMALL,
+            btnSizeMedium to KeyboardSize.MEDIUM,
+            btnSizeLarge to KeyboardSize.LARGE,
+            btnSizeXLarge to KeyboardSize.XLARGE
+        )
+        for ((btn, size) in mapping) {
+            val active = size == current
+            btn.setBackgroundResource(if (active) R.drawable.bg_chip_selected else R.drawable.bg_chip_normal)
+            btn.setTextColor(
+                ContextCompat.getColor(this, if (active) R.color.text_white else R.color.text_primary)
+            )
         }
     }
 
