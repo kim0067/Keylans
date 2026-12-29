@@ -16,6 +16,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 
@@ -31,6 +32,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var etTestKeyboard: EditText
 
     // Pengaturan Keyboard
+    private lateinit var btnThemeLight: Button
+    private lateinit var btnThemeDark: Button
+    private lateinit var btnThemeSystem: Button
     private lateinit var btnSizeSmall: Button
     private lateinit var btnSizeMedium: Button
     private lateinit var btnSizeLarge: Button
@@ -50,9 +54,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        keylansPrefs = KeylansPrefs(this)
+        applyAppNightMode(keylansPrefs.themeMode)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        keylansPrefs = KeylansPrefs(this)
 
         tvMicNoticeBanner = findViewById(R.id.tvMicNoticeBanner)
         tvStatusStep1 = findViewById(R.id.tvStatusStep1)
@@ -61,6 +66,9 @@ class MainActivity : AppCompatActivity() {
         btnStep3Mic = findViewById(R.id.btnStep3Mic)
         etTestKeyboard = findViewById(R.id.etTestKeyboard)
 
+        btnThemeLight = findViewById(R.id.btnThemeLight)
+        btnThemeDark = findViewById(R.id.btnThemeDark)
+        btnThemeSystem = findViewById(R.id.btnThemeSystem)
         btnSizeSmall = findViewById(R.id.btnSizeSmall)
         btnSizeMedium = findViewById(R.id.btnSizeMedium)
         btnSizeLarge = findViewById(R.id.btnSizeLarge)
@@ -95,6 +103,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateStatusBadges()
+        refreshThemeChips()
         refreshSizeChips()
     }
 
@@ -106,6 +115,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupKeyboardSettings() {
+        btnThemeLight.setOnClickListener { selectThemeMode(AppThemeMode.LIGHT) }
+        btnThemeDark.setOnClickListener { selectThemeMode(AppThemeMode.DARK) }
+        btnThemeSystem.setOnClickListener { selectThemeMode(AppThemeMode.SYSTEM) }
+        refreshThemeChips()
+
         btnSizeSmall.setOnClickListener { selectKeyboardSize(KeyboardSize.SMALL) }
         btnSizeMedium.setOnClickListener { selectKeyboardSize(KeyboardSize.MEDIUM) }
         btnSizeLarge.setOnClickListener { selectKeyboardSize(KeyboardSize.LARGE) }
@@ -123,6 +137,13 @@ class MainActivity : AppCompatActivity() {
             isChecked = keylansPrefs.longPressPunctuation
             setOnCheckedChangeListener { _, checked ->
                 keylansPrefs.longPressPunctuation = checked
+            }
+        }
+
+        findViewById<SwitchCompat>(R.id.switchLongPressPreview).apply {
+            isChecked = keylansPrefs.showLongPressPreview
+            setOnCheckedChangeListener { _, checked ->
+                keylansPrefs.showLongPressPreview = checked
             }
         }
 
@@ -145,6 +166,39 @@ class MainActivity : AppCompatActivity() {
             setOnCheckedChangeListener { _, checked ->
                 keylansPrefs.cleanSpeech = checked
             }
+        }
+    }
+
+    private fun selectThemeMode(mode: AppThemeMode) {
+        keylansPrefs.themeMode = mode
+        refreshThemeChips()
+        applyAppNightMode(mode)
+    }
+
+    private fun applyAppNightMode(mode: AppThemeMode) {
+        val target = when (mode) {
+            AppThemeMode.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
+            AppThemeMode.DARK -> AppCompatDelegate.MODE_NIGHT_YES
+            AppThemeMode.SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        }
+        if (AppCompatDelegate.getDefaultNightMode() != target) {
+            AppCompatDelegate.setDefaultNightMode(target)
+        }
+    }
+
+    private fun refreshThemeChips() {
+        val current = keylansPrefs.themeMode
+        val mapping = listOf(
+            btnThemeLight to AppThemeMode.LIGHT,
+            btnThemeDark to AppThemeMode.DARK,
+            btnThemeSystem to AppThemeMode.SYSTEM
+        )
+        for ((btn, mode) in mapping) {
+            val active = mode == current
+            btn.setBackgroundResource(if (active) R.drawable.bg_chip_selected else R.drawable.bg_chip_normal)
+            btn.setTextColor(
+                ContextCompat.getColor(this, if (active) R.color.text_white else R.color.text_primary)
+            )
         }
     }
 

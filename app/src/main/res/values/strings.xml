@@ -28,7 +28,7 @@
     <string name="key_capslock_on">Caps Lock aktif</string>
     <string name="key_symbols">123</string>
     <string name="key_letters">ABC</string>
-    <string name="key_quick_voice">Bicara</string>
+    <string name="key_quick_voice">BICARA • Ketuk untuk suara ke teks</string>
     <string name="key_enter_default">ENTER</string>
     <string name="key_enter_send">KIRIM</string>
     <string name="key_enter_search">CARI</string>
@@ -43,11 +43,13 @@
     <string name="symbols_hint_number">Tahan angka untuk pangkat / pecahan</string>
 
     <!-- Emoji Panel -->
-    <string name="emoji_title">Emoji</string>
+    <string name="emoji_title">Emoji &amp; Emoticon</string>
     <string name="emoji_tab_faces">Ekspresi</string>
     <string name="emoji_tab_hands">Tangan</string>
     <string name="emoji_tab_hearts">Hati</string>
+    <string name="emoji_tab_activities">Aktivitas</string>
     <string name="emoji_tab_symbols">Simbol</string>
+    <string name="emoji_tab_emoticons">Emoticon</string>
 
     <!-- Text Edit Panel -->
     <string name="edit_title">Edit Teks</string>
@@ -121,6 +123,10 @@
 
     <!-- MainActivity Keyboard Settings -->
     <string name="settings_section_title">Pengaturan Keyboard</string>
+    <string name="settings_theme_label">Tema Tampilan</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="theme_system">Ikuti Sistem</string>
     <string name="settings_size_label">Ukuran Keyboard &amp; Huruf</string>
     <string name="size_small">Kecil</string>
     <string name="size_medium">Sedang</string>
@@ -132,6 +138,9 @@
 
     <string name="pref_long_press_punct">Tahan huruf untuk tanda baca</string>
     <string name="pref_long_press_punct_desc">Tekan lama tombol huruf untuk langsung mengetik simbol.</string>
+
+    <string name="pref_long_press_preview">Tampilkan pratinjau simbol saat tahan tombol</string>
+    <string name="pref_long_press_preview_desc">Munculkan bubble pilihan simbol di atas tombol huruf &amp; angka (ala Gboard).</string>
 
     <string name="pref_optional_symbols">Tampilkan simbol opsional / tambahan</string>
     <string name="pref_optional_symbols_desc">Menampilkan simbol lengkap (*, ~, ^, €, £, ¥, dll.) di panel 123.</string>

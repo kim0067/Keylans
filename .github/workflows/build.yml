@@ -39,7 +39,7 @@ jobs:
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Prepare APK file
-        run: cp app/build/outputs/apk/debug/app-debug.apk Keylans-v1.1.0.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk Keylans-v1.2.0.apk
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
@@ -52,11 +52,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.1.0 >/dev/null 2>&1; then
-            gh release upload v1.1.0 Keylans-v1.1.0.apk --clobber
+          if gh release view v1.2.0 >/dev/null 2>&1; then
+            gh release upload v1.2.0 Keylans-v1.2.0.apk --clobber
           else
-            gh release create v1.1.0 Keylans-v1.1.0.apk \
-              --title "Keylans v1.1.0" \
-              --notes "Update lengkap 13 fitur Keylans (baris angka opsional, long-press tanda baca & pangkat, Caps Lock double-tap, simbol lengkap berkategori, ukuran keyboard, koma & switch cepat, Undo/Redo, Edit Teks, Emoji, Clipboard Pin/multi-hapus, serta anti-belibet Voice-to-Text dengan preview). Unduh **Keylans-v1.1.0.apk** lalu pasang langsung di HP." \
+            gh release create v1.2.0 Keylans-v1.2.0.apk \
+              --title "Keylans v1.2.0" \
+              --notes "Pembaruan Keylans v1.2.0: floating preview simbol long-press (ala Gboard) + toggle, tata ulang baris bawah dengan SPASI lebih lebar & baris Bicara terpisah, tombol SELESAI terpusat & jarak tuts nyaman, Dark Mode / Light Mode / Ikuti Sistem, serta panel Emoji & Emoticon jauh lebih lengkap (lazy-load ringan)." \
               --latest
           fi

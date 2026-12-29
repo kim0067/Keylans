@@ -5,6 +5,9 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
+import android.content.res.Configuration
+import android.graphics.Color
 import android.inputmethodservice.InputMethodService
 import android.os.Bundle
 import android.os.Handler
@@ -32,6 +35,7 @@ import android.widget.PopupWindow
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.widget.ImageViewCompat
 
 class KeylansIME : InputMethodService() {
 
@@ -55,18 +59,27 @@ class KeylansIME : InputMethodService() {
         FACES,
         HANDS,
         HEARTS,
-        SYMBOLS
+        ACTIVITIES,
+        SYMBOLS,
+        EMOTICONS
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private lateinit var clipboardManager: ClipboardManager
     private lateinit var clipboardHistory: ClipboardHistoryHelper
     private lateinit var prefs: KeylansPrefs
+    private var palette: KeylansPalette = KeylansPalette.LIGHT
     private val undoHelper = TextUndoHelper()
 
     private val clipboardListener = ClipboardManager.OnPrimaryClipChangedListener {
         captureCurrentClipboard()
     }
+
+    // Root & Top Bar
+    private var keyboardRoot: View? = null
+    private var topBar: View? = null
+    private var btnTopUndo: View? = null
+    private var btnTopRedo: View? = null
 
     // Panels
     private var panelModeChoice: View? = null
@@ -77,11 +90,7 @@ class KeylansIME : InputMethodService() {
     private var panelVoice: View? = null
     private var panelClipboard: View? = null
 
-    // Top bar Undo/Redo for alpha feedback
-    private var btnTopUndo: View? = null
-    private var btnTopRedo: View? = null
-
-    // Mode choice buttons (for dynamic height)
+    // Mode choice buttons
     private var btnModeType: View? = null
     private var btnModeVoice: View? = null
 
@@ -96,25 +105,55 @@ class KeylansIME : InputMethodService() {
     private var symbolsNumberButtons: List<Button> = emptyList()
     private var letterButtons: List<Button> = emptyList()
     private var btnShift: Button? = null
-    private var btnEnter: Button? = null
-    private var btnSymbolsEnter: Button? = null
+    private var btnSymbols: Button? = null
+    private var btnSpace: Button? = null
     private var btnComma: Button? = null
     private var btnPeriod: Button? = null
+    private var btnEnter: Button? = null
+    private var btnDelete: View? = null
+    private var ivDeleteIcon: ImageView? = null
+    private var btnQuickVoice: View? = null
 
     // Symbols panel
+    private var tvSymbolsTitle: TextView? = null
+    private var tvSymbolsHint: TextView? = null
+    private var tvSymbolsCommonLabel: TextView? = null
+    private var tvSymbolsOptionalLabel: TextView? = null
     private var containerCommonSymbols: LinearLayout? = null
     private var sectionOptionalSymbols: View? = null
     private var containerOptionalSymbols: LinearLayout? = null
+    private var btnSymbolsBackAbc: Button? = null
+    private var btnSymbolsSpace: Button? = null
+    private var btnSymbolsDelete: View? = null
+    private var btnSymbolsEnter: Button? = null
 
     // Emoji panel
     private var containerEmojiGrid: LinearLayout? = null
     private var tabEmojiFaces: Button? = null
     private var tabEmojiHands: Button? = null
     private var tabEmojiHearts: Button? = null
+    private var tabEmojiActivities: Button? = null
     private var tabEmojiSymbols: Button? = null
+    private var tabEmojiEmoticons: Button? = null
+    private var btnEmojiBackAbc: Button? = null
+    private var btnEmojiSpace: Button? = null
+    private var btnEmojiDelete: View? = null
 
     // Text Edit panel
+    private var tvEditTitle: TextView? = null
+    private var btnCloseTextEdit: Button? = null
+    private var btnEditUp: Button? = null
+    private var btnEditDown: Button? = null
+    private var btnEditLeft: Button? = null
+    private var btnEditRight: Button? = null
     private var btnEditSelectToggle: Button? = null
+    private var btnEditSelectAll: Button? = null
+    private var btnEditCopy: Button? = null
+    private var btnEditCut: Button? = null
+    private var btnEditPaste: Button? = null
+    private var btnEditHome: Button? = null
+    private var btnEditEnd: Button? = null
+    private var btnEditDelete: View? = null
 
     // Voice controls
     private var tvVoiceStatus: TextView? = null
@@ -127,16 +166,22 @@ class KeylansIME : InputMethodService() {
     private var tvVoicePreviewText: TextView? = null
     private var tvVoicePreviewRaw: TextView? = null
     private var btnVoiceInsertRaw: Button? = null
+    private var btnVoiceDiscard: Button? = null
+    private var btnBackModeVoice: View? = null
+    private var btnVoiceDelete: View? = null
 
     // Clipboard controls
+    private var tvClipboardTitle: TextView? = null
     private var containerClipboardItems: LinearLayout? = null
     private var tvClipboardEmpty: TextView? = null
     private var scrollClipboard: ScrollView? = null
     private var tvClipboardNotice: TextView? = null
     private var btnClipboardSelectMode: Button? = null
     private var btnClearClipboard: Button? = null
+    private var btnCloseClipboard: Button? = null
     private var barClipboardConfirm: View? = null
     private var tvClipboardConfirmMsg: TextView? = null
+    private var btnClipboardConfirmNo: Button? = null
 
     // State
     private var currentMode = KeyboardMode.CHOICE
@@ -183,13 +228,33 @@ class KeylansIME : InputMethodService() {
         "z", "x", "c", "v", "b", "n", "m"
     )
 
-    private val letterLongPressMap = mapOf(
-        "q" to "%", "w" to "^", "e" to "=", "r" to "€", "t" to "~",
-        "y" to "¥", "u" to "_", "i" to "|", "o" to "{", "p" to "}",
-        "a" to "@", "s" to "$", "d" to "#", "f" to "&", "g" to "(",
-        "h" to ")", "j" to "-", "k" to "+", "l" to "£",
-        "z" to "*", "x" to "\"", "c" to "'", "v" to ":", "b" to ";",
-        "n" to "!", "m" to "?"
+    private val letterVariantsMap = mapOf(
+        "q" to listOf("%", "‰"),
+        "w" to listOf("^", "ˇ"),
+        "e" to listOf("=", "€", "é", "è", "ê"),
+        "r" to listOf("€", "®"),
+        "t" to listOf("~", "™"),
+        "y" to listOf("¥", "ý"),
+        "u" to listOf("_", "ú", "ù", "û"),
+        "i" to listOf("|", "í", "ì", "î"),
+        "o" to listOf("{", "}", "°", "ó", "ò"),
+        "p" to listOf("}", "{", "¶"),
+        "a" to listOf("@", "á", "à", "â", "ã"),
+        "s" to listOf("$", "§", "ß"),
+        "d" to listOf("#", "†"),
+        "f" to listOf("&", "ƒ"),
+        "g" to listOf("(", "["),
+        "h" to listOf(")", "]"),
+        "j" to listOf("-", "–", "—"),
+        "k" to listOf("+", "±"),
+        "l" to listOf("£", "ł"),
+        "z" to listOf("*", "×"),
+        "x" to listOf("\"", "“", "”"),
+        "c" to listOf("'", "‘", "’", "©"),
+        "v" to listOf(":", "÷"),
+        "b" to listOf(";", "\\"),
+        "n" to listOf("!", "¡", "ñ"),
+        "m" to listOf("?", "¿")
     )
 
     private val numberDigits = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0")
@@ -249,32 +314,62 @@ class KeylansIME : InputMethodService() {
 
     private val emojiMap = mapOf(
         EmojiCategory.FACES to listOf(
-            "😀", "😃", "😄", "😁", "😊", "😇", "🙂",
-            "😉", "😍", "😘", "🤗", "🤔", "😌", "😴",
-            "😅", "😂", "🤣", "😢", "😭", "😮", "😲",
-            "😟", "😞", "😔", "😡", "😷", "🤒", "🥳"
+            "😀", "😃", "😄", "😁", "😆", "😅", "🤣",
+            "😂", "🙂", "🙃", "😉", "😊", "😇", "🥰",
+            "😍", "🤩", "😘", "😗", "😚", "😋", "😛",
+            "😜", "🤪", "😝", "🤗", "🤭", "🤫", "🤔",
+            "🤐", "🤨", "😐", "😑", "😶", "😏", "😒",
+            "🙄", "😬", "😌", "😔", "😪", "🤤", "😴",
+            "😷", "🤒", "🤕", "🤢", "🤧", "🥵", "🥶",
+            "😵", "🥳", "😎", "🤓", "😕", "😟", "🙁",
+            "😮", "😯", "😲", "😳", "🥺", "😢", "😭",
+            "😱", "😖", "😞", "😓", "😩", "😫", "😡"
         ),
         EmojiCategory.HANDS to listOf(
             "🙏", "👍", "👎", "👏", "🙌", "🤝", "👋",
-            "👌", "✌️", "🤞", "🫶", "💪", "☝️", "👆",
-            "👇", "👈", "👉", "🤲", "✋", "🖐️", "🫡"
+            "👌", "🤌", "🤏", "✌️", "🤞", "🤟", "🤘",
+            "🤙", "👈", "👉", "👆", "👇", "☝️", "✋",
+            "🤚", "🖐️", "🖖", "💪", "🤲", "🫶", "🫡",
+            "✍️", "🫂", "👨‍👩‍👧‍👦", "👵", "👴", "👶", "🩺"
         ),
         EmojiCategory.HEARTS to listOf(
-            "❤️", "🧡", "💛", "💚", "💙", "💜", "🤍",
-            "💗", "💖", "💕", "💓", "💞", "🌹", "🌸",
-            "🌺", "🌻", "🌼", "💐", "✨", "⭐", "🌟"
+            "❤️", "🧡", "💛", "💚", "💙", "💜", "🤎",
+            "🖤", "🤍", "💔", "❤️‍🔥", "💕", "💞", "💓",
+            "💗", "💖", "💘", "💝", "💟", "🌹", "🌷",
+            "🌸", "🌺", "🌻", "🌼", "💐", "🌿", "🍀",
+            "✨", "⭐", "🌟", "💫", "🌈", "☀️", "🌙"
+        ),
+        EmojiCategory.ACTIVITIES to listOf(
+            "☕", "🍵", "🥛", "💧", "🍚", "🍜", "🍞",
+            "🍌", "🍎", "🍊", "🍇", "🍉", "🎂", "🍪",
+            "🏠", "🛏️", "🪑", "🚗", "🏍️", "🚌", "✈️",
+            "📞", "📱", "💊", "🩹", "🏥", "🕶️", "👓",
+            "🎁", "🎉", "🎈", "🎊", "🛍️", "🛒", "💵",
+            "💰", "💳", "⏰", "📅", "📍", "🌧️", "🔥"
         ),
         EmojiCategory.SYMBOLS to listOf(
-            "✅", "❌", "⚠️", "❗", "❓", "📞", "💬",
-            "⏰", "📅", "📍", "🏠", "🚗", "💊", "☕",
-            "🍵", "🍚", "🎂", "🎁", "🎉", "☀️", "🌙",
-            "🌧️", "🔥", "💰", "💵", "🕌", "📿", "🎵"
+            "✅", "☑️", "✔️", "❌", "❎", "⚠️", "🚫",
+            "❗", "❕", "❓", "❔", "‼️", "⁉️", "💯",
+            "🔔", "🔕", "💬", "📢", "🔊", "🔇", "ℹ️",
+            "🔒", "🔓", "🔑", "🕌", "📿", "⛪", "🕊️",
+            "🎵", "🎶", "📸", "📝", "🗑️", "➕", "➖"
+        ),
+        EmojiCategory.EMOTICONS to listOf(
+            ":)", ":-)", ":D",
+            ";)", ":P", ":(",
+            ":'(", "xD", "O_O",
+            "^_^", "T_T", "-_-",
+            "=)", "=D", "B-)",
+            "<3", "</3", ">:(",
+            "o/", "\\o/", "(*^_^*)",
+            "(^o^)", "(¬_¬)", "¯\\_(ツ)_/¯"
         )
     )
 
     override fun onCreate() {
         super.onCreate()
         prefs = KeylansPrefs(this)
+        palette = KeylansPalette.resolve(this, prefs.themeMode)
         clipboardManager = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboardHistory = ClipboardHistoryHelper(this)
         clipboardManager.addPrimaryClipChangedListener(clipboardListener)
@@ -304,17 +399,26 @@ class KeylansIME : InputMethodService() {
         stopVoiceRecognition()
         hideVoicePreview()
         isEditSelecting = false
-        updateSelectToggleUi()
         if (!restarting) {
             undoHelper.clear()
         }
         applyPreferences()
+        updateSelectToggleUi()
         updateEnterKeyFromEditorInfo(info)
         updateShiftForCursor()
         updateKeyboardKeyLabels()
         updateUndoRedoAlpha()
         captureCurrentClipboard()
         showMode(KeyboardMode.CHOICE)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (prefs.themeMode == AppThemeMode.SYSTEM) {
+            applyPreferences()
+            updateKeyboardKeyLabels()
+            updateSelectToggleUi()
+        }
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
@@ -339,6 +443,11 @@ class KeylansIME : InputMethodService() {
     }
 
     private fun bindViews(root: View) {
+        keyboardRoot = root.findViewById(R.id.keyboardRoot)
+        topBar = root.findViewById(R.id.topBar)
+        btnTopUndo = root.findViewById(R.id.btnTopUndo)
+        btnTopRedo = root.findViewById(R.id.btnTopRedo)
+
         panelModeChoice = root.findViewById(R.id.panelModeChoice)
         panelQwerty = root.findViewById(R.id.panelQwerty)
         panelSymbols = root.findViewById(R.id.panelSymbols)
@@ -346,9 +455,6 @@ class KeylansIME : InputMethodService() {
         panelTextEdit = root.findViewById(R.id.panelTextEdit)
         panelVoice = root.findViewById(R.id.panelVoice)
         panelClipboard = root.findViewById(R.id.panelClipboard)
-
-        btnTopUndo = root.findViewById(R.id.btnTopUndo)
-        btnTopRedo = root.findViewById(R.id.btnTopRedo)
 
         btnModeType = root.findViewById(R.id.btnModeType)
         btnModeVoice = root.findViewById(R.id.btnModeVoice)
@@ -380,22 +486,52 @@ class KeylansIME : InputMethodService() {
         ).map { root.findViewById(it) }
 
         btnShift = root.findViewById(R.id.btnShift)
-        btnEnter = root.findViewById(R.id.btnEnter)
-        btnSymbolsEnter = root.findViewById(R.id.btnSymbolsEnter)
+        btnSymbols = root.findViewById(R.id.btnSymbols)
+        btnSpace = root.findViewById(R.id.btnSpace)
         btnComma = root.findViewById(R.id.btnComma)
         btnPeriod = root.findViewById(R.id.btnPeriod)
+        btnEnter = root.findViewById(R.id.btnEnter)
+        btnDelete = root.findViewById(R.id.btnDelete)
+        ivDeleteIcon = root.findViewById(R.id.ivDeleteIcon)
+        btnQuickVoice = root.findViewById(R.id.btnQuickVoice)
 
+        tvSymbolsTitle = root.findViewById(R.id.tvSymbolsTitle)
+        tvSymbolsHint = root.findViewById(R.id.tvSymbolsHint)
+        tvSymbolsCommonLabel = root.findViewById(R.id.tvSymbolsCommonLabel)
+        tvSymbolsOptionalLabel = root.findViewById(R.id.tvSymbolsOptionalLabel)
         containerCommonSymbols = root.findViewById(R.id.containerCommonSymbols)
         sectionOptionalSymbols = root.findViewById(R.id.sectionOptionalSymbols)
         containerOptionalSymbols = root.findViewById(R.id.containerOptionalSymbols)
+        btnSymbolsBackAbc = root.findViewById(R.id.btnSymbolsBackAbc)
+        btnSymbolsSpace = root.findViewById(R.id.btnSymbolsSpace)
+        btnSymbolsDelete = root.findViewById(R.id.btnSymbolsDelete)
+        btnSymbolsEnter = root.findViewById(R.id.btnSymbolsEnter)
 
         containerEmojiGrid = root.findViewById(R.id.containerEmojiGrid)
         tabEmojiFaces = root.findViewById(R.id.tabEmojiFaces)
         tabEmojiHands = root.findViewById(R.id.tabEmojiHands)
         tabEmojiHearts = root.findViewById(R.id.tabEmojiHearts)
+        tabEmojiActivities = root.findViewById(R.id.tabEmojiActivities)
         tabEmojiSymbols = root.findViewById(R.id.tabEmojiSymbols)
+        tabEmojiEmoticons = root.findViewById(R.id.tabEmojiEmoticons)
+        btnEmojiBackAbc = root.findViewById(R.id.btnEmojiBackAbc)
+        btnEmojiSpace = root.findViewById(R.id.btnEmojiSpace)
+        btnEmojiDelete = root.findViewById(R.id.btnEmojiDelete)
 
+        tvEditTitle = root.findViewById(R.id.tvEditTitle)
+        btnCloseTextEdit = root.findViewById(R.id.btnCloseTextEdit)
+        btnEditUp = root.findViewById(R.id.btnEditUp)
+        btnEditDown = root.findViewById(R.id.btnEditDown)
+        btnEditLeft = root.findViewById(R.id.btnEditLeft)
+        btnEditRight = root.findViewById(R.id.btnEditRight)
         btnEditSelectToggle = root.findViewById(R.id.btnEditSelectToggle)
+        btnEditSelectAll = root.findViewById(R.id.btnEditSelectAll)
+        btnEditCopy = root.findViewById(R.id.btnEditCopy)
+        btnEditCut = root.findViewById(R.id.btnEditCut)
+        btnEditPaste = root.findViewById(R.id.btnEditPaste)
+        btnEditHome = root.findViewById(R.id.btnEditHome)
+        btnEditEnd = root.findViewById(R.id.btnEditEnd)
+        btnEditDelete = root.findViewById(R.id.btnEditDelete)
 
         tvVoiceStatus = root.findViewById(R.id.tvVoiceStatus)
         tvVoiceBtnLabel = root.findViewById(R.id.tvVoiceBtnLabel)
@@ -407,18 +543,25 @@ class KeylansIME : InputMethodService() {
         tvVoicePreviewText = root.findViewById(R.id.tvVoicePreviewText)
         tvVoicePreviewRaw = root.findViewById(R.id.tvVoicePreviewRaw)
         btnVoiceInsertRaw = root.findViewById(R.id.btnVoiceInsertRaw)
+        btnVoiceDiscard = root.findViewById(R.id.btnVoiceDiscard)
+        btnBackModeVoice = root.findViewById(R.id.btnBackModeVoice)
+        btnVoiceDelete = root.findViewById(R.id.btnVoiceDelete)
 
+        tvClipboardTitle = root.findViewById(R.id.tvClipboardTitle)
         containerClipboardItems = root.findViewById(R.id.containerClipboardItems)
         tvClipboardEmpty = root.findViewById(R.id.tvClipboardEmpty)
         scrollClipboard = root.findViewById(R.id.scrollClipboard)
         tvClipboardNotice = root.findViewById(R.id.tvClipboardNotice)
         btnClipboardSelectMode = root.findViewById(R.id.btnClipboardSelectMode)
         btnClearClipboard = root.findViewById(R.id.btnClearClipboard)
+        btnCloseClipboard = root.findViewById(R.id.btnCloseClipboard)
         barClipboardConfirm = root.findViewById(R.id.barClipboardConfirm)
         tvClipboardConfirmMsg = root.findViewById(R.id.tvClipboardConfirmMsg)
+        btnClipboardConfirmNo = root.findViewById(R.id.btnClipboardConfirmNo)
     }
 
     private fun applyPreferences() {
+        palette = KeylansPalette.resolve(this, prefs.themeMode)
         val size = prefs.keyboardSize
         val rowPx = dp(size.rowHeightDp)
         val numPx = dp(size.numberRowHeightDp)
@@ -447,6 +590,119 @@ class KeylansIME : InputMethodService() {
         }
         btnComma?.setTextSize(TypedValue.COMPLEX_UNIT_SP, size.keyTextSp + 2f)
         btnPeriod?.setTextSize(TypedValue.COMPLEX_UNIT_SP, size.keyTextSp + 2f)
+
+        applyThemePalette()
+    }
+
+    private fun applyThemePalette() {
+        val p = palette
+        val keyRadius = dp(8f).toFloat()
+        val cardRadius = dp(10f).toFloat()
+        val stroke = dp(1.5f).coerceAtLeast(1)
+
+        keyboardRoot?.setBackgroundColor(p.keyboardBg)
+        topBar?.setBackgroundColor(p.topBarBg)
+
+        // Normal key helper
+        fun styleNormalKey(btn: Button?) {
+            btn ?: return
+            btn.background = p.makeButtonDrawable(p.keyBg, p.keyPressed, p.keyBorder, keyRadius, stroke)
+            btn.setTextColor(p.textPrimary)
+        }
+
+        fun styleModeKey(view: View?) {
+            view ?: return
+            view.background = p.makeButtonDrawable(p.modeKeyBg, p.modeKeyPressed, p.modeKeyBorder, keyRadius, stroke)
+            if (view is Button) view.setTextColor(Color.WHITE)
+        }
+
+        fun styleActionKey(btn: Button?) {
+            btn ?: return
+            btn.background = p.makeButtonDrawable(p.actionBg, p.actionPressed, p.actionBorder, keyRadius, stroke)
+            btn.setTextColor(Color.WHITE)
+        }
+
+        fun styleDeleteKey(view: View?) {
+            view ?: return
+            view.background = p.makeButtonDrawable(p.deleteBg, p.deletePressed, p.deleteBorder, keyRadius, stroke)
+            val icon = (view as? LinearLayout)?.getChildAt(0) as? ImageView
+            icon?.let { ImageViewCompat.setImageTintList(it, ColorStateList.valueOf(p.deleteTint)) }
+            val label = (view as? LinearLayout)?.getChildAt(1) as? TextView
+            label?.setTextColor(p.deleteTint)
+        }
+
+        // QWERTY & Numbers
+        letterButtons.forEach { styleNormalKey(it) }
+        qwertyNumberButtons.forEach { styleNormalKey(it) }
+        symbolsNumberButtons.forEach { styleNormalKey(it) }
+        styleNormalKey(btnComma)
+        styleNormalKey(btnPeriod)
+        styleNormalKey(btnSpace)
+        styleModeKey(btnSymbols)
+        styleActionKey(btnEnter)
+        styleDeleteKey(btnDelete)
+        ivDeleteIcon?.let { ImageViewCompat.setImageTintList(it, ColorStateList.valueOf(p.deleteTint)) }
+        btnQuickVoice?.background = p.makeButtonDrawable(p.voiceBg, p.voicePressed, p.voiceBorder, keyRadius, stroke)
+
+        // Symbols panel
+        tvSymbolsTitle?.setTextColor(p.textPrimary)
+        tvSymbolsHint?.setTextColor(p.textSecondary)
+        tvSymbolsCommonLabel?.setTextColor(p.textSecondary)
+        tvSymbolsOptionalLabel?.setTextColor(p.textSecondary)
+        styleModeKey(btnSymbolsBackAbc)
+        styleNormalKey(btnSymbolsSpace)
+        styleDeleteKey(btnSymbolsDelete)
+        styleActionKey(btnSymbolsEnter)
+        populateSymbolGrid(containerCommonSymbols, commonSymbols, largeCommon = true)
+        populateSymbolGrid(containerOptionalSymbols, optionalSymbols, largeCommon = false)
+
+        // Emoji panel
+        styleModeKey(btnEmojiBackAbc)
+        styleNormalKey(btnEmojiSpace)
+        styleDeleteKey(btnEmojiDelete)
+        if (currentMode == KeyboardMode.EMOJI) {
+            renderEmojiCategory(currentEmojiCategory)
+        } else {
+            updateEmojiTabStyles(currentEmojiCategory)
+        }
+
+        // Text Edit panel
+        tvEditTitle?.setTextColor(p.textPrimary)
+        styleModeKey(btnCloseTextEdit)
+        listOf(
+            btnEditUp, btnEditDown, btnEditLeft, btnEditRight,
+            btnEditSelectAll, btnEditCopy, btnEditCut, btnEditPaste,
+            btnEditHome, btnEditEnd
+        ).forEach { styleNormalKey(it) }
+        styleDeleteKey(btnEditDelete)
+        updateSelectToggleUi()
+
+        // Voice panel
+        tvVoiceStatus?.setTextColor(p.textPrimary)
+        tvVoiceHint?.setTextColor(p.textSecondary)
+        cardVoicePreview?.background = p.makeCardDrawable(p.previewCardBg, p.voiceBg, cardRadius, dp(2))
+        tvVoicePreviewText?.setTextColor(p.textPrimary)
+        tvVoicePreviewRaw?.setTextColor(p.textSecondary)
+        styleNormalKey(btnVoiceInsertRaw)
+        styleDeleteKey(btnVoiceDiscard)
+        btnVoiceDiscard?.setTextColor(p.deleteTint)
+        styleModeKey(btnBackModeVoice)
+        styleDeleteKey(btnVoiceDelete)
+        if (isListening) setVoiceUiListening() else resetVoiceUiIdle()
+
+        // Clipboard panel
+        tvClipboardTitle?.setTextColor(p.textPrimary)
+        tvClipboardEmpty?.setTextColor(p.textSecondary)
+        styleNormalKey(btnClipboardSelectMode)
+        styleModeKey(btnCloseClipboard)
+        tvClipboardNotice?.background = p.makeCardDrawable(p.noticeBg, p.capsBg, dp(6f).toFloat(), 1)
+        tvClipboardNotice?.setTextColor(p.noticeText)
+        barClipboardConfirm?.background = p.makeCardDrawable(p.deleteBg, p.deleteBorder, keyRadius, stroke)
+        tvClipboardConfirmMsg?.setTextColor(p.deleteTint)
+        styleNormalKey(btnClipboardConfirmNo)
+        if (currentMode == KeyboardMode.CLIPBOARD) {
+            renderClipboardList()
+        }
     }
 
     private fun setupTopBar(root: View) {
@@ -528,10 +784,8 @@ class KeylansIME : InputMethodService() {
     }
 
     private fun setupQwertyKeys(root: View) {
-        // Number row (1-0) + long-press variants
         setupNumberButtons(qwertyNumberButtons)
 
-        // Letter keys + optional long-press punctuation
         letterButtons.forEachIndexed { index, button ->
             val baseLetter = allLetters[index]
             button.setOnClickListener { v ->
@@ -547,14 +801,17 @@ class KeylansIME : InputMethodService() {
 
             button.setOnLongClickListener { v ->
                 if (!prefs.longPressPunctuation) return@setOnLongClickListener false
-                val punct = letterLongPressMap[baseLetter] ?: return@setOnLongClickListener false
+                val variants = letterVariantsMap[baseLetter] ?: return@setOnLongClickListener false
                 triggerHaptic(v)
-                commitTextWithUndo(punct)
+                if (prefs.showLongPressPreview) {
+                    showVariantPopup(v, variants)
+                } else {
+                    commitTextWithUndo(variants.first())
+                }
                 true
             }
         }
 
-        // Shift single-tap vs double-tap Caps Lock (<= 350ms)
         btnShift?.setOnClickListener { v ->
             triggerHaptic(v)
             val now = SystemClock.uptimeMillis()
@@ -580,7 +837,7 @@ class KeylansIME : InputMethodService() {
             updateKeyboardKeyLabels()
         }
 
-        root.findViewById<View>(R.id.btnSymbols).setOnClickListener { v ->
+        btnSymbols?.setOnClickListener { v ->
             triggerHaptic(v)
             showMode(KeyboardMode.SYMBOLS)
         }
@@ -590,7 +847,7 @@ class KeylansIME : InputMethodService() {
             commitTextWithUndo(",")
         }
 
-        root.findViewById<View>(R.id.btnSpace).setOnClickListener { v ->
+        btnSpace?.setOnClickListener { v ->
             triggerHaptic(v)
             commitTextWithUndo(" ")
         }
@@ -604,7 +861,7 @@ class KeylansIME : InputMethodService() {
             }
         }
 
-        root.findViewById<View>(R.id.btnQuickVoice).setOnClickListener { v ->
+        btnQuickVoice?.setOnClickListener { v ->
             triggerHaptic(v)
             openVoiceModeOrRequestPermission()
         }
@@ -627,7 +884,11 @@ class KeylansIME : InputMethodService() {
             button.setOnLongClickListener { v ->
                 val variants = numberVariantsMap[digit] ?: return@setOnLongClickListener false
                 triggerHaptic(v)
-                showVariantPopup(v, variants)
+                if (prefs.showLongPressPreview) {
+                    showVariantPopup(v, variants)
+                } else {
+                    commitTextWithUndo(variants.first())
+                }
                 true
             }
         }
@@ -635,19 +896,27 @@ class KeylansIME : InputMethodService() {
 
     private fun showVariantPopup(anchor: View, variants: List<String>) {
         dismissVariantPopup()
+        val p = palette
         val popupView = LayoutInflater.from(this).inflate(R.layout.popup_variants, null)
         val container = popupView.findViewById<LinearLayout>(R.id.popupVariantContainer)
+        container.background = p.makeCardDrawable(p.popupBg, p.popupBorder, dp(10f).toFloat(), dp(1.5f).coerceAtLeast(1))
 
-        val btnSize = dp(42)
-        for (symbol in variants) {
+        val btnSize = dp(44)
+        variants.forEachIndexed { idx, symbol ->
             val tv = TextView(this).apply {
                 text = symbol
                 textSize = 21f
-                setTextColor(ContextCompat.getColor(this@KeylansIME, R.color.text_white))
+                setTextColor(Color.WHITE)
+                setTypeface(null, android.graphics.Typeface.BOLD)
                 gravity = Gravity.CENTER
-                background = ContextCompat.getDrawable(this@KeylansIME, R.drawable.bg_topbar_btn_flat)
+                includeFontPadding = false
+                background = if (idx == 0) {
+                    p.makeCardDrawable(p.popupHighlightBg, p.popupHighlightBg, dp(8f).toFloat(), 0)
+                } else {
+                    p.makeButtonDrawable(Color.TRANSPARENT, p.topBarPressed, Color.TRANSPARENT, dp(8f).toFloat(), 0)
+                }
                 layoutParams = LinearLayout.LayoutParams(btnSize, btnSize).apply {
-                    marginEnd = dp(2)
+                    marginEnd = if (idx < variants.lastIndex) dp(3) else 0
                 }
                 setOnClickListener { v ->
                     triggerHaptic(v)
@@ -667,7 +936,7 @@ class KeylansIME : InputMethodService() {
 
         val popup = PopupWindow(popupView, popupW, popupH, true).apply {
             isOutsideTouchable = true
-            elevation = 8f
+            elevation = 10f
         }
         variantPopup = popup
 
@@ -675,9 +944,9 @@ class KeylansIME : InputMethodService() {
         anchor.getLocationInWindow(loc)
         val screenW = resources.displayMetrics.widthPixels
         var x = loc[0] + (anchor.width - popupW) / 2
-        if (x < dp(4)) x = dp(4)
-        if (x + popupW > screenW - dp(4)) x = screenW - popupW - dp(4)
-        val y = (loc[1] - popupH - dp(6)).coerceAtLeast(dp(4))
+        if (x < dp(6)) x = dp(6)
+        if (x + popupW > screenW - dp(6)) x = screenW - popupW - dp(6)
+        val y = (loc[1] - popupH - dp(8)).coerceAtLeast(dp(4))
         popup.showAtLocation(anchor, Gravity.NO_GRAVITY, x, y)
     }
 
@@ -693,14 +962,11 @@ class KeylansIME : InputMethodService() {
     private fun setupSymbolsPanel(root: View) {
         setupNumberButtons(symbolsNumberButtons)
 
-        populateSymbolGrid(containerCommonSymbols, commonSymbols, largeCommon = true)
-        populateSymbolGrid(containerOptionalSymbols, optionalSymbols, largeCommon = false)
-
-        root.findViewById<View>(R.id.btnSymbolsBackAbc).setOnClickListener { v ->
+        btnSymbolsBackAbc?.setOnClickListener { v ->
             triggerHaptic(v)
             showMode(KeyboardMode.QWERTY)
         }
-        root.findViewById<View>(R.id.btnSymbolsSpace).setOnClickListener { v ->
+        btnSymbolsSpace?.setOnClickListener { v ->
             triggerHaptic(v)
             commitTextWithUndo(" ")
         }
@@ -717,11 +983,13 @@ class KeylansIME : InputMethodService() {
         largeCommon: Boolean
     ) {
         if (container == null) return
+        val p = palette
+        val radius = dp(8f).toFloat()
+        val stroke = dp(1.5f).coerceAtLeast(1)
         container.removeAllViews()
         val columns = 4
-        val rows = items.chunked(columns)
 
-        for (rowItems in rows) {
+        for (rowItems in items.chunked(columns)) {
             val rowLayout = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 layoutParams = LinearLayout.LayoutParams(
@@ -738,7 +1006,7 @@ class KeylansIME : InputMethodService() {
                     gravity = Gravity.CENTER
                     isClickable = true
                     isFocusable = true
-                    background = ContextCompat.getDrawable(this@KeylansIME, R.drawable.bg_key_normal)
+                    background = p.makeButtonDrawable(p.keyBg, p.keyPressed, p.keyBorder, radius, stroke)
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {
                         marginStart = dp(2)
                         marginEnd = dp(2)
@@ -753,7 +1021,7 @@ class KeylansIME : InputMethodService() {
                 val tvSym = TextView(this).apply {
                     text = symbol
                     textSize = if (largeCommon) 21f else 19f
-                    setTextColor(ContextCompat.getColor(this@KeylansIME, R.color.text_primary))
+                    setTextColor(p.textPrimary)
                     setTypeface(null, android.graphics.Typeface.BOLD)
                     gravity = Gravity.CENTER
                     maxLines = 1
@@ -763,7 +1031,7 @@ class KeylansIME : InputMethodService() {
                 val tvName = TextView(this).apply {
                     text = label
                     textSize = 9.5f
-                    setTextColor(ContextCompat.getColor(this@KeylansIME, R.color.text_secondary))
+                    setTextColor(p.textSecondary)
                     gravity = Gravity.CENTER
                     maxLines = 1
                     ellipsize = TextUtils.TruncateAt.END
@@ -775,76 +1043,80 @@ class KeylansIME : InputMethodService() {
                 rowLayout.addView(cell)
             }
 
-            // Filler agar kolom terakhir tetap rata kiri rapi
             repeat(columns - rowItems.size) {
-                val spacer = View(this).apply {
+                rowLayout.addView(View(this).apply {
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {
                         marginStart = dp(2)
                         marginEnd = dp(2)
                     }
-                }
-                rowLayout.addView(spacer)
+                })
             }
             container.addView(rowLayout)
         }
     }
 
     private fun setupEmojiPanel(root: View) {
-        tabEmojiFaces?.setOnClickListener { v ->
-            triggerHaptic(v)
-            renderEmojiCategory(EmojiCategory.FACES)
-        }
-        tabEmojiHands?.setOnClickListener { v ->
-            triggerHaptic(v)
-            renderEmojiCategory(EmojiCategory.HANDS)
-        }
-        tabEmojiHearts?.setOnClickListener { v ->
-            triggerHaptic(v)
-            renderEmojiCategory(EmojiCategory.HEARTS)
-        }
-        tabEmojiSymbols?.setOnClickListener { v ->
-            triggerHaptic(v)
-            renderEmojiCategory(EmojiCategory.SYMBOLS)
-        }
+        tabEmojiFaces?.setOnClickListener { v -> triggerHaptic(v); renderEmojiCategory(EmojiCategory.FACES) }
+        tabEmojiHands?.setOnClickListener { v -> triggerHaptic(v); renderEmojiCategory(EmojiCategory.HANDS) }
+        tabEmojiHearts?.setOnClickListener { v -> triggerHaptic(v); renderEmojiCategory(EmojiCategory.HEARTS) }
+        tabEmojiActivities?.setOnClickListener { v -> triggerHaptic(v); renderEmojiCategory(EmojiCategory.ACTIVITIES) }
+        tabEmojiSymbols?.setOnClickListener { v -> triggerHaptic(v); renderEmojiCategory(EmojiCategory.SYMBOLS) }
+        tabEmojiEmoticons?.setOnClickListener { v -> triggerHaptic(v); renderEmojiCategory(EmojiCategory.EMOTICONS) }
 
-        root.findViewById<View>(R.id.btnEmojiBackAbc).setOnClickListener { v ->
+        btnEmojiBackAbc?.setOnClickListener { v ->
             triggerHaptic(v)
             showMode(KeyboardMode.QWERTY)
         }
-        root.findViewById<View>(R.id.btnEmojiSpace).setOnClickListener { v ->
+        btnEmojiSpace?.setOnClickListener { v ->
             triggerHaptic(v)
             commitTextWithUndo(" ")
         }
         attachRepeatDelete(root.findViewById(R.id.btnEmojiDelete))
-        renderEmojiCategory(EmojiCategory.FACES)
     }
 
-    private fun renderEmojiCategory(category: EmojiCategory) {
-        currentEmojiCategory = category
+    private fun updateEmojiTabStyles(category: EmojiCategory) {
+        val p = palette
+        val radius = dp(8f).toFloat()
+        val stroke = dp(1.5f).coerceAtLeast(1)
         val tabPairs = listOf(
             tabEmojiFaces to EmojiCategory.FACES,
             tabEmojiHands to EmojiCategory.HANDS,
             tabEmojiHearts to EmojiCategory.HEARTS,
-            tabEmojiSymbols to EmojiCategory.SYMBOLS
+            tabEmojiActivities to EmojiCategory.ACTIVITIES,
+            tabEmojiSymbols to EmojiCategory.SYMBOLS,
+            tabEmojiEmoticons to EmojiCategory.EMOTICONS
         )
         for ((tab, cat) in tabPairs) {
+            tab ?: continue
             val active = cat == category
-            tab?.setBackgroundResource(if (active) R.drawable.bg_chip_selected else R.drawable.bg_chip_normal)
-            tab?.setTextColor(
-                ContextCompat.getColor(this, if (active) R.color.text_white else R.color.text_primary)
-            )
+            tab.background = if (active) {
+                p.makeCardDrawable(p.actionBg, p.actionBorder, radius, stroke)
+            } else {
+                p.makeCardDrawable(p.keyBg, p.keyBorder, radius, stroke)
+            }
+            tab.setTextColor(if (active) Color.WHITE else p.textPrimary)
         }
+    }
+
+    private fun renderEmojiCategory(category: EmojiCategory) {
+        currentEmojiCategory = category
+        updateEmojiTabStyles(category)
 
         val container = containerEmojiGrid ?: return
         container.removeAllViews()
-        val emojis = emojiMap[category].orEmpty()
-        val columns = 7
-        for (rowItems in emojis.chunked(columns)) {
+        val p = palette
+        val radius = dp(8f).toFloat()
+        val stroke = dp(1f).coerceAtLeast(1)
+        val items = emojiMap[category].orEmpty()
+        val isEmoticon = category == EmojiCategory.EMOTICONS
+        val columns = if (isEmoticon) 3 else 7
+
+        for (rowItems in items.chunked(columns)) {
             val rowLayout = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
-                    dp(44)
+                    dp(if (isEmoticon) 44 else 44)
                 ).apply {
                     bottomMargin = dp(4)
                 }
@@ -852,14 +1124,20 @@ class KeylansIME : InputMethodService() {
             for (emoji in rowItems) {
                 val tv = TextView(this).apply {
                     text = emoji
-                    textSize = 23f
+                    textSize = if (isEmoticon) 15f else 23f
+                    setTextColor(p.textPrimary)
+                    if (isEmoticon) {
+                        setTypeface(null, android.graphics.Typeface.BOLD)
+                    }
                     gravity = Gravity.CENTER
+                    maxLines = 1
+                    includeFontPadding = false
                     isClickable = true
                     isFocusable = true
-                    background = ContextCompat.getDrawable(this@KeylansIME, R.drawable.bg_key_normal)
+                    background = p.makeButtonDrawable(p.keyBg, p.keyPressed, p.keyBorder, radius, stroke)
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {
-                        marginStart = dp(1.5f)
-                        marginEnd = dp(1.5f)
+                        marginStart = dp(2f)
+                        marginEnd = dp(2f)
                     }
                     setOnClickListener { v ->
                         triggerHaptic(v)
@@ -869,17 +1147,16 @@ class KeylansIME : InputMethodService() {
                 rowLayout.addView(tv)
             }
             repeat(columns - rowItems.size) {
-                val spacer = View(this).apply {
+                rowLayout.addView(View(this).apply {
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
-                }
-                rowLayout.addView(spacer)
+                })
             }
             container.addView(rowLayout)
         }
     }
 
     private fun setupTextEditPanel(root: View) {
-        root.findViewById<View>(R.id.btnCloseTextEdit).setOnClickListener { v ->
+        btnCloseTextEdit?.setOnClickListener { v ->
             triggerHaptic(v)
             showMode(lastOverlayReturnMode)
         }
@@ -895,29 +1172,29 @@ class KeylansIME : InputMethodService() {
             updateSelectToggleUi()
         }
 
-        root.findViewById<View>(R.id.btnEditSelectAll).setOnClickListener { v ->
+        btnEditSelectAll?.setOnClickListener { v ->
             triggerHaptic(v)
             currentInputConnection?.performContextMenuAction(android.R.id.selectAll)
         }
-        root.findViewById<View>(R.id.btnEditCopy).setOnClickListener { v ->
+        btnEditCopy?.setOnClickListener { v ->
             triggerHaptic(v)
             currentInputConnection?.performContextMenuAction(android.R.id.copy)
             captureCurrentClipboard()
         }
-        root.findViewById<View>(R.id.btnEditCut).setOnClickListener { v ->
+        btnEditCut?.setOnClickListener { v ->
             triggerHaptic(v)
             currentInputConnection?.performContextMenuAction(android.R.id.cut)
             captureCurrentClipboard()
         }
-        root.findViewById<View>(R.id.btnEditPaste).setOnClickListener { v ->
+        btnEditPaste?.setOnClickListener { v ->
             triggerHaptic(v)
             currentInputConnection?.performContextMenuAction(android.R.id.paste)
         }
-        root.findViewById<View>(R.id.btnEditHome).setOnClickListener { v ->
+        btnEditHome?.setOnClickListener { v ->
             triggerHaptic(v)
             sendCursorKey(KeyEvent.KEYCODE_MOVE_HOME)
         }
-        root.findViewById<View>(R.id.btnEditEnd).setOnClickListener { v ->
+        btnEditEnd?.setOnClickListener { v ->
             triggerHaptic(v)
             sendCursorKey(KeyEvent.KEYCODE_MOVE_END)
         }
@@ -925,14 +1202,18 @@ class KeylansIME : InputMethodService() {
     }
 
     private fun updateSelectToggleUi() {
+        val p = palette
+        val radius = dp(8f).toFloat()
+        val stroke = dp(1.5f).coerceAtLeast(1)
         btnEditSelectToggle?.let { btn ->
             if (isEditSelecting) {
                 btn.setText(R.string.edit_select_on)
-                btn.setBackgroundResource(R.drawable.bg_key_action)
+                btn.background = p.makeButtonDrawable(p.actionBg, p.actionPressed, p.actionBorder, radius, stroke)
             } else {
                 btn.setText(R.string.edit_select_toggle)
-                btn.setBackgroundResource(R.drawable.bg_key_mode)
+                btn.background = p.makeButtonDrawable(p.modeKeyBg, p.modeKeyPressed, p.modeKeyBorder, radius, stroke)
             }
+            btn.setTextColor(Color.WHITE)
         }
     }
 
@@ -1007,12 +1288,12 @@ class KeylansIME : InputMethodService() {
             hideVoicePreview()
         }
 
-        root.findViewById<View>(R.id.btnVoiceDiscard).setOnClickListener { v ->
+        btnVoiceDiscard?.setOnClickListener { v ->
             triggerHaptic(v)
             hideVoicePreview()
         }
 
-        root.findViewById<View>(R.id.btnBackModeVoice).setOnClickListener { v ->
+        btnBackModeVoice?.setOnClickListener { v ->
             triggerHaptic(v)
             stopVoiceRecognition()
             showMode(KeyboardMode.CHOICE)
@@ -1100,7 +1381,7 @@ class KeylansIME : InputMethodService() {
             }
         }
 
-        root.findViewById<View>(R.id.btnClipboardConfirmNo).setOnClickListener { v ->
+        btnClipboardConfirmNo?.setOnClickListener { v ->
             triggerHaptic(v)
             hideClipboardConfirm()
         }
@@ -1112,7 +1393,7 @@ class KeylansIME : InputMethodService() {
             action?.invoke()
         }
 
-        root.findViewById<View>(R.id.btnCloseClipboard).setOnClickListener { v ->
+        btnCloseClipboard?.setOnClickListener { v ->
             triggerHaptic(v)
             resetClipboardOverlayState()
             showMode(lastOverlayReturnMode)
@@ -1176,6 +1457,9 @@ class KeylansIME : InputMethodService() {
     }
 
     private fun updateKeyboardKeyLabels() {
+        val p = palette
+        val radius = dp(8f).toFloat()
+        val stroke = dp(1.5f).coerceAtLeast(1)
         val isUpper = shiftState != ShiftState.LOWER
         letterButtons.forEachIndexed { index, button ->
             val base = allLetters[index]
@@ -1187,19 +1471,20 @@ class KeylansIME : InputMethodService() {
                 ShiftState.LOWER -> {
                     shiftButton.text = "⇧"
                     shiftButton.contentDescription = getString(R.string.key_shift)
-                    shiftButton.setBackgroundResource(R.drawable.bg_key_mode)
+                    shiftButton.background = p.makeButtonDrawable(p.modeKeyBg, p.modeKeyPressed, p.modeKeyBorder, radius, stroke)
                 }
                 ShiftState.SINGLE_UPPER -> {
                     shiftButton.text = "⇧"
                     shiftButton.contentDescription = getString(R.string.key_shift)
-                    shiftButton.setBackgroundResource(R.drawable.bg_key_action)
+                    shiftButton.background = p.makeButtonDrawable(p.actionBg, p.actionPressed, p.actionBorder, radius, stroke)
                 }
                 ShiftState.CAPS_LOCK -> {
                     shiftButton.text = "⇪"
                     shiftButton.contentDescription = getString(R.string.key_capslock_on)
-                    shiftButton.setBackgroundResource(R.drawable.bg_key_capslock)
+                    shiftButton.background = p.makeButtonDrawable(p.capsBg, p.capsPressed, p.capsBorder, radius, stroke)
                 }
             }
+            shiftButton.setTextColor(Color.WHITE)
         }
     }
 
@@ -1338,6 +1623,9 @@ class KeylansIME : InputMethodService() {
 
     private fun renderClipboardList() {
         val container = containerClipboardItems ?: return
+        val p = palette
+        val radius = dp(8f).toFloat()
+        val stroke = dp(1.5f).coerceAtLeast(1)
         container.removeAllViews()
 
         val items = clipboardHistory.getItems()
@@ -1353,14 +1641,18 @@ class KeylansIME : InputMethodService() {
         val inflater = LayoutInflater.from(this)
         for (item in items) {
             val row = inflater.inflate(R.layout.item_clipboard, container, false)
+            row.background = p.makeButtonDrawable(p.keyBg, p.keyPressed, p.keyBorder, radius, stroke)
+
             val checkBox = row.findViewById<CheckBox>(R.id.cbClipboardSelect)
             val tvPinBadge = row.findViewById<TextView>(R.id.tvPinBadge)
             val tvText = row.findViewById<TextView>(R.id.tvClipboardItem)
             val btnPin = row.findViewById<ImageButton>(R.id.btnPinClipboardItem)
 
             tvText.text = item.text
+            tvText.setTextColor(p.textPrimary)
             tvPinBadge.visibility = if (item.pinned) View.VISIBLE else View.GONE
             btnPin.setImageResource(if (item.pinned) R.drawable.ic_pin else R.drawable.ic_pin_outline)
+            checkBox.buttonTintList = ColorStateList.valueOf(if (p.isDark) Color.parseColor("#60A5FA") else p.actionBg)
 
             if (isClipboardSelectMode) {
                 checkBox.visibility = View.VISIBLE
@@ -1406,7 +1698,7 @@ class KeylansIME : InputMethodService() {
         }
     }
 
-    // --- VOICE TO TEXT (SpeechRecognizer id-ID + anti-belibet) ---
+    // --- VOICE TO TEXT ---
 
     private fun hasMicPermission(): Boolean {
         return ContextCompat.checkSelfPermission(
@@ -1466,7 +1758,7 @@ class KeylansIME : InputMethodService() {
             try {
                 speechRecognizer?.stopListening()
             } catch (_: Exception) {
-                // Abaikan jika recognizer sudah berhenti
+                // Abaikan
             }
         }
         resetVoiceUiIdle()
@@ -1478,7 +1770,7 @@ class KeylansIME : InputMethodService() {
             speechRecognizer?.cancel()
             speechRecognizer?.destroy()
         } catch (_: Exception) {
-            // Abaikan error saat pelepasan resource
+            // Abaikan
         }
         speechRecognizer = null
     }
@@ -1522,7 +1814,6 @@ class KeylansIME : InputMethodService() {
             }
 
             override fun onRmsChanged(rmsdB: Float) = Unit
-
             override fun onBufferReceived(buffer: ByteArray?) = Unit
 
             override fun onEndOfSpeech() {
@@ -1595,13 +1886,8 @@ class KeylansIME : InputMethodService() {
         }
     }
 
-    private fun dp(value: Int): Int {
-        return (value * resources.displayMetrics.density).toInt()
-    }
-
-    private fun dp(value: Float): Int {
-        return (value * resources.displayMetrics.density).toInt()
-    }
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+    private fun dp(value: Float): Int = (value * resources.displayMetrics.density).toInt()
 
     companion object {
         private const val VOICE_LOCALE = "id-ID"

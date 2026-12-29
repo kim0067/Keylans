@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/keyboardRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/bg_keyboard"
@@ -217,8 +218,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="2dp"
-            android:paddingTop="5dp"
+            android:paddingHorizontal="4dp"
+            android:paddingTop="6dp"
             android:paddingBottom="6dp"
             android:visibility="gone">
 
@@ -227,7 +228,7 @@
                 android:id="@+id/rowNumbers"
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
-                android:layout_marginBottom="4dp"
+                android:layout_marginBottom="5dp"
                 android:orientation="horizontal"
                 android:visibility="visible">
 
@@ -248,7 +249,7 @@
                 android:id="@+id/rowLetters1"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:layout_marginBottom="4dp"
+                android:layout_marginBottom="6dp"
                 android:orientation="horizontal">
 
                 <Button android:id="@+id/keyQ" style="@style/KeyNormal" android:text="Q" />
@@ -268,9 +269,9 @@
                 android:id="@+id/rowLetters2"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:layout_marginBottom="4dp"
+                android:layout_marginBottom="6dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="12dp">
+                android:paddingHorizontal="14dp">
 
                 <Button android:id="@+id/keyA" style="@style/KeyNormal" android:text="A" />
                 <Button android:id="@+id/keyS" style="@style/KeyNormal" android:text="S" />
@@ -288,17 +289,18 @@
                 android:id="@+id/rowLetters3"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:layout_marginBottom="4dp"
+                android:layout_marginBottom="6dp"
                 android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/btnShift"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_marginHorizontal="2.5dp"
                     android:layout_weight="1.5"
                     android:background="@drawable/bg_key_mode"
                     android:contentDescription="@string/key_shift"
+                    android:gravity="center"
                     android:includeFontPadding="false"
                     android:maxLines="1"
                     android:minWidth="0dp"
@@ -322,7 +324,7 @@
                     android:id="@+id/btnDelete"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_marginHorizontal="2.5dp"
                     android:layout_weight="1.7"
                     android:background="@drawable/bg_key_delete"
                     android:clickable="true"
@@ -332,6 +334,7 @@
                     android:orientation="horizontal">
 
                     <ImageView
+                        android:id="@+id/ivDeleteIcon"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:contentDescription="@null"
@@ -339,7 +342,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Baris 4: 123 | , | SPASI | . | BICARA | KIRIM/ENTER -->
+            <!-- Baris 4: 123 | , | SPASI (ekstra lebar) | . | SELESAI/ENTER -->
             <LinearLayout
                 android:id="@+id/rowBottomQwerty"
                 android:layout_width="match_parent"
@@ -350,9 +353,11 @@
                     android:id="@+id/btnSymbols"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_marginHorizontal="2.5dp"
                     android:layout_weight="1.25"
                     android:background="@drawable/bg_key_mode"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
@@ -367,7 +372,8 @@
                 <Button
                     android:id="@+id/btnComma"
                     style="@style/KeyNormal"
-                    android:layout_weight="0.95"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="0.9"
                     android:text=","
                     android:textSize="26sp" />
 
@@ -375,9 +381,11 @@
                     android:id="@+id/btnSpace"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginHorizontal="1.5dp"
-                    android:layout_weight="2.8"
+                    android:layout_marginHorizontal="2.5dp"
+                    android:layout_weight="4.0"
                     android:background="@drawable/bg_key_normal"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
@@ -392,50 +400,75 @@
                 <Button
                     android:id="@+id/btnPeriod"
                     style="@style/KeyNormal"
-                    android:layout_weight="0.95"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="0.9"
                     android:text="."
                     android:textSize="26sp" />
-
-                <LinearLayout
-                    android:id="@+id/btnQuickVoice"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="1.5dp"
-                    android:layout_weight="1.15"
-                    android:background="@drawable/bg_btn_bicara"
-                    android:clickable="true"
-                    android:contentDescription="@string/key_quick_voice"
-                    android:focusable="true"
-                    android:gravity="center">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_mic" />
-                </LinearLayout>
 
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnEnter"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginHorizontal="1.5dp"
-                    android:layout_weight="1.9"
+                    android:layout_marginHorizontal="2.5dp"
+                    android:layout_weight="1.95"
                     android:background="@drawable/bg_key_action"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
-                    android:paddingHorizontal="2dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="0dp"
                     android:stateListAnimator="@null"
                     android:text="@string/key_enter_default"
+                    android:textAlignment="center"
                     android:textAllCaps="false"
                     android:textColor="@color/text_white"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    app:autoSizeMaxTextSize="15sp"
+                    app:autoSizeMaxTextSize="14sp"
                     app:autoSizeMinTextSize="10sp"
                     app:autoSizeStepGranularity="1sp"
                     app:autoSizeTextType="uniform" />
+            </LinearLayout>
+
+            <!-- Baris Aksi Bawah Terpisah: Akses Cepat Voice-to-Text (jarak lega dari SPASI & titik) -->
+            <LinearLayout
+                android:id="@+id/rowVoiceShortcut"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="6dp"
+                android:paddingHorizontal="2.5dp">
+
+                <LinearLayout
+                    android:id="@+id/btnQuickVoice"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_btn_bicara"
+                    android:clickable="true"
+                    android:contentDescription="@string/key_quick_voice"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_mic" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="@string/key_quick_voice"
+                        android:textColor="@color/text_white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
@@ -457,6 +490,7 @@
                 android:paddingHorizontal="4dp">
 
                 <TextView
+                    android:id="@+id/tvSymbolsTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -467,6 +501,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvSymbolsHint"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:maxLines="1"
@@ -509,6 +544,7 @@
                     android:paddingBottom="4dp">
 
                     <TextView
+                        android:id="@+id/tvSymbolsCommonLabel"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:paddingHorizontal="4dp"
@@ -532,6 +568,7 @@
                         android:orientation="vertical">
 
                         <TextView
+                            android:id="@+id/tvSymbolsOptionalLabel"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:paddingHorizontal="4dp"
@@ -612,19 +649,24 @@
                     android:id="@+id/btnSymbolsEnter"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginHorizontal="1.5dp"
+                    android:layout_marginHorizontal="2.5dp"
                     android:layout_weight="1.8"
                     android:background="@drawable/bg_key_action"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
                     android:minWidth="0dp"
-                    android:paddingHorizontal="2dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="0dp"
                     android:stateListAnimator="@null"
                     android:text="@string/key_enter_default"
+                    android:textAlignment="center"
                     android:textAllCaps="false"
                     android:textColor="@color/text_white"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    app:autoSizeMaxTextSize="15sp"
+                    app:autoSizeMaxTextSize="14sp"
                     app:autoSizeMinTextSize="10sp"
                     app:autoSizeStepGranularity="1sp"
                     app:autoSizeTextType="uniform" />
@@ -641,79 +683,49 @@
             android:paddingVertical="6dp"
             android:visibility="gone">
 
-            <LinearLayout
+            <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="38dp"
-                android:orientation="horizontal">
+                android:scrollbars="none">
 
-                <Button
-                    android:id="@+id/tabEmojiFaces"
-                    android:layout_width="0dp"
+                <LinearLayout
+                    android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:layout_marginEnd="3dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_chip_selected"
-                    android:maxLines="1"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="2dp"
-                    android:stateListAnimator="@null"
-                    android:text="@string/emoji_tab_faces"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_white"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/tabEmojiHands"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="2dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_chip_normal"
-                    android:maxLines="1"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="2dp"
-                    android:stateListAnimator="@null"
-                    android:text="@string/emoji_tab_hands"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/tabEmojiFaces"
+                        style="@style/EmojiTabBtn"
+                        android:background="@drawable/bg_chip_selected"
+                        android:text="@string/emoji_tab_faces"
+                        android:textColor="@color/text_white" />
 
-                <Button
-                    android:id="@+id/tabEmojiHearts"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="2dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_chip_normal"
-                    android:maxLines="1"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="2dp"
-                    android:stateListAnimator="@null"
-                    android:text="@string/emoji_tab_hearts"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/tabEmojiHands"
+                        style="@style/EmojiTabBtn"
+                        android:text="@string/emoji_tab_hands" />
 
-                <Button
-                    android:id="@+id/tabEmojiSymbols"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="3dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_chip_normal"
-                    android:maxLines="1"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="2dp"
-                    android:stateListAnimator="@null"
-                    android:text="@string/emoji_tab_symbols"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                    <Button
+                        android:id="@+id/tabEmojiHearts"
+                        style="@style/EmojiTabBtn"
+                        android:text="@string/emoji_tab_hearts" />
+
+                    <Button
+                        android:id="@+id/tabEmojiActivities"
+                        style="@style/EmojiTabBtn"
+                        android:text="@string/emoji_tab_activities" />
+
+                    <Button
+                        android:id="@+id/tabEmojiSymbols"
+                        style="@style/EmojiTabBtn"
+                        android:text="@string/emoji_tab_symbols" />
+
+                    <Button
+                        android:id="@+id/tabEmojiEmoticons"
+                        style="@style/EmojiTabBtn"
+                        android:text="@string/emoji_tab_emoticons" />
+                </LinearLayout>
+            </HorizontalScrollView>
 
             <ScrollView
                 android:layout_width="match_parent"
@@ -804,6 +816,7 @@
                 android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/tvEditTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -1300,6 +1313,7 @@
                 android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/tvClipboardTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
